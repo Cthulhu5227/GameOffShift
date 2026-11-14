@@ -23,4 +23,3 @@ cards = Array[ExtResource("3_card")]([ExtResource("6_strength"), ExtResource("7_
 hand_size = 4
 draw_per_fate = 0
 quota = 1
-; cutscene_before = ExtResource("2_cut") ; This is how you would add a cutscene

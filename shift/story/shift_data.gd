@@ -8,6 +8,10 @@ extends Resource
 @export_group("Info")
 @export var display_name: String = "Shift"
 
+## Clock time this shift starts (24-hour), shown on the day's title card.
+@export_range(0, 23) var start_hour: int = 9
+@export_range(0, 59) var start_minute: int = 0
+
 ## Shown when the shift starts, e.g. a memo from Jeff.
 @export_multiline var intro_text: String = ""
 
@@ -37,21 +41,13 @@ extends Resource
 ## Keep unplayed cards for the next shift, or discard them.
 @export var keep_leftover_cards: bool = false
 
+## Cards that can be drawn this shift. Leave empty to draw from every card.
+@export var cards: Array[CardData] = []
+
 @export_group("Quota")
 
 ## Successes needed to keep Jeff happy. 0 = no quota.
 @export_range(0, 20) var quota: int = 3
-
-@export_group("Story")
-
-## Plays before this starts (e.g. "Monday, 9:00 AM"). Optional.
-@export var cutscene_before: PackedScene
-
-## Plays after this shift ends (e.g. closing computer talking to coworker). Also, optional.
-@export var cutscene_after: PackedScene
-
-## Creates an array of cards that will appear in your hand for the day shift.
-@export var cards: Array[CardData] = []
 
 
 ## The number of fates this shift will actually have.

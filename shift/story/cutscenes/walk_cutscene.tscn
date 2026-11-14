@@ -1,0 +1,204 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://story/cutscenes/walk_cutscene.gd" id="1_walk"]
+[ext_resource type="Script" path="res://story/cutscenes/walk_player.gd" id="2_player"]
+
+[sub_resource type="Environment" id="Environment_walk"]
+background_mode = 1
+background_color = Color(0.05, 0.04, 0.12, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.55, 0.7, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.16, 0.14, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_pillar"]
+albedo_color = Color(0.32, 0.3, 0.48, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_player"]
+albedo_color = Color(0.9, 0.85, 0.75, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_exit"]
+albedo_color = Color(0.95, 0.85, 0.45, 1)
+emission_enabled = true
+emission = Color(0.95, 0.85, 0.45, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="PlaneMesh" id="Mesh_floor"]
+material = SubResource("Mat_floor")
+size = Vector2(30, 30)
+
+[sub_resource type="BoxMesh" id="Mesh_pillar"]
+material = SubResource("Mat_pillar")
+size = Vector3(1, 3, 1)
+
+[sub_resource type="CapsuleMesh" id="Mesh_player"]
+material = SubResource("Mat_player")
+radius = 0.4
+height = 1.8
+
+[sub_resource type="BoxMesh" id="Mesh_nose"]
+material = SubResource("Mat_player")
+size = Vector3(0.2, 0.2, 0.3)
+
+[sub_resource type="CylinderMesh" id="Mesh_exit"]
+material = SubResource("Mat_exit")
+top_radius = 1.2
+bottom_radius = 1.2
+height = 0.05
+
+[sub_resource type="BoxShape3D" id="Shape_floor"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="BoxShape3D" id="Shape_wall_x"]
+size = Vector3(30, 4, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_wall_z"]
+size = Vector3(1, 4, 30)
+
+[sub_resource type="BoxShape3D" id="Shape_pillar"]
+size = Vector3(1, 3, 1)
+
+[sub_resource type="CapsuleShape3D" id="Shape_player"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CylinderShape3D" id="Shape_exit"]
+radius = 1.2
+height = 2.0
+
+[node name="WalkCutscene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_walk")
+
+[node name="ViewportContainer" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="Viewport" type="SubViewport" parent="ViewportContainer"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="ViewportContainer/Viewport"]
+environment = SubResource("Environment_walk")
+
+[node name="Sun" type="DirectionalLight3D" parent="ViewportContainer/Viewport"]
+transform = Transform3D(1, 0, 0, 0, 0.6428, -0.766, 0, 0.766, 0.6428, 0, 10, 0)
+shadow_enabled = true
+
+[node name="Camera" type="Camera3D" parent="ViewportContainer/Viewport"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 14)
+current = true
+fov = 60.0
+
+[node name="Floor" type="StaticBody3D" parent="ViewportContainer/Viewport"]
+
+[node name="Mesh" type="MeshInstance3D" parent="ViewportContainer/Viewport/Floor"]
+mesh = SubResource("Mesh_floor")
+
+[node name="Ground" type="CollisionShape3D" parent="ViewportContainer/Viewport/Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("Shape_floor")
+
+[node name="WallNorth" type="CollisionShape3D" parent="ViewportContainer/Viewport/Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -15.5)
+shape = SubResource("Shape_wall_x")
+
+[node name="WallSouth" type="CollisionShape3D" parent="ViewportContainer/Viewport/Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 15.5)
+shape = SubResource("Shape_wall_x")
+
+[node name="WallWest" type="CollisionShape3D" parent="ViewportContainer/Viewport/Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 2, 0)
+shape = SubResource("Shape_wall_z")
+
+[node name="WallEast" type="CollisionShape3D" parent="ViewportContainer/Viewport/Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 2, 0)
+shape = SubResource("Shape_wall_z")
+
+[node name="Pillars" type="StaticBody3D" parent="ViewportContainer/Viewport"]
+
+[node name="PillarMesh1" type="MeshInstance3D" parent="ViewportContainer/Viewport/Pillars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.5, -3)
+mesh = SubResource("Mesh_pillar")
+
+[node name="PillarShape1" type="CollisionShape3D" parent="ViewportContainer/Viewport/Pillars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.5, -3)
+shape = SubResource("Shape_pillar")
+
+[node name="PillarMesh2" type="MeshInstance3D" parent="ViewportContainer/Viewport/Pillars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5, -3)
+mesh = SubResource("Mesh_pillar")
+
+[node name="PillarShape2" type="CollisionShape3D" parent="ViewportContainer/Viewport/Pillars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5, -3)
+shape = SubResource("Shape_pillar")
+
+[node name="PillarMesh3" type="MeshInstance3D" parent="ViewportContainer/Viewport/Pillars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.5, 5)
+mesh = SubResource("Mesh_pillar")
+
+[node name="PillarShape3" type="CollisionShape3D" parent="ViewportContainer/Viewport/Pillars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.5, 5)
+shape = SubResource("Shape_pillar")
+
+[node name="PillarMesh4" type="MeshInstance3D" parent="ViewportContainer/Viewport/Pillars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5, 5)
+mesh = SubResource("Mesh_pillar")
+
+[node name="PillarShape4" type="CollisionShape3D" parent="ViewportContainer/Viewport/Pillars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5, 5)
+shape = SubResource("Shape_pillar")
+
+[node name="Player" type="CharacterBody3D" parent="ViewportContainer/Viewport"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 8)
+script = ExtResource("2_player")
+
+[node name="Body" type="Node3D" parent="ViewportContainer/Viewport/Player"]
+
+[node name="Capsule" type="MeshInstance3D" parent="ViewportContainer/Viewport/Player/Body"]
+mesh = SubResource("Mesh_player")
+
+[node name="Nose" type="MeshInstance3D" parent="ViewportContainer/Viewport/Player/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.4)
+mesh = SubResource("Mesh_nose")
+
+[node name="Collision" type="CollisionShape3D" parent="ViewportContainer/Viewport/Player"]
+shape = SubResource("Shape_player")
+
+[node name="Exit" type="Area3D" parent="ViewportContainer/Viewport"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="Marker" type="MeshInstance3D" parent="ViewportContainer/Viewport/Exit"]
+mesh = SubResource("Mesh_exit")
+
+[node name="Shape" type="CollisionShape3D" parent="ViewportContainer/Viewport/Exit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Shape_exit")
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 24.0
+offset_bottom = 60.0
+grow_horizontal = 2
+mouse_filter = 2
+text = "WASD / arrow keys to move. Head to the light to start your shift."
+horizontal_alignment = 1
