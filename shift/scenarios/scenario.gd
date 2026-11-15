@@ -31,7 +31,7 @@ var radii := PackedFloat32Array() # web size at each pentagon corner (0..1)
 var weights := PackedFloat32Array() # how often the ball lands in each wedge
 var _last_card: CardData
 var _played_effects: Array[CardEffect] = []
-var _played_data: Array[CardData] = [] # every card played on this fate, for darkness
+var _played_data: Array[CardData] = [] # every card played on this fate, for karma
 var _roulette := false # set by the Wheel of Fortune: the web no longer matters
 var _roulette_wheel: RouletteWheel
 var _picks: HBoxContainer

@@ -15,7 +15,7 @@ extends Resource
 ## Shown when the shift starts, e.g. a memo from Jett.
 @export_multiline var intro_text: String = ""
 
-## Whether this day's results add to darkness. Turn off for tutorial days
+## Whether this day's results change karma. Turn off for tutorial days
 ## so a rough first try doesn't change which path the story takes.
 @export var affects_story: bool = true
 

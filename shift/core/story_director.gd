@@ -17,7 +17,7 @@ func _ready() -> void:
 
 func run_story(story: StoryData) -> void:
     if GameState.story_index == 0:
-        GameState.darkness = 0 # fresh week
+        GameState.karma = GameState.KARMA_START # fresh week
 
     for i in range(GameState.story_index, story.beats.size()):
         GameState.story_index = i
@@ -34,14 +34,13 @@ func play_beat(beat: Resource, where: String) -> void:
         var chosen: Array[CardData] = []
         if beat.let_player_choose:
             chosen = await choose_cards(beat)
-        GameState.track_darkness = beat.affects_story
+        GameState.track_karma = beat.affects_story
         var result: Dictionary = await shift_manager.run_shift(beat, chosen)
-        print("%s over: %d successes, quota met: %s, darkness: %d" % [beat.display_name, result.successes, result.quota_met, GameState.darkness])
+        print("%s over: %d successes, quota met: %s, karma: %d" % [beat.display_name, result.successes, result.quota_met, GameState.karma])
     elif beat is PackedScene:
         await play_cutscene(beat)
     elif beat is StoryBranch:
-        var dark: bool = GameState.darkness >= beat.threshold
-        print("Branch at %s: darkness %d vs threshold %d -> %s path" % [where, GameState.darkness, beat.threshold, "dark" if dark else "light"])
+        print("Branch at %s: karma %d vs threshold %d -> %s path" % [where, GameState.karma, beat.threshold, "dark" if beat.is_dark() else "light"])
         var path: Array[Resource] = beat.pick()
         for j in path.size():
             await play_beat(path[j], "%s > %d" % [where, j])
