@@ -77,7 +77,9 @@ func roll_to(target: Vector2, wedge: int, duration := 2.5) -> void:
 	highlight_wedge = -1
 	var t := create_tween().set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
 	t.tween_method(_move_ball.bind(path), 0.0, 1.0, duration)
+	Sfx.play(self, Sfx.FATE_SPIN, -4.0)
 	await t.finished
+	Sfx.play(self, Sfx.FATE_LAND, -6.0)
 	highlight_wedge = wedge
 	queue_redraw()
 

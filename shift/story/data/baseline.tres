@@ -7,7 +7,7 @@ script = ExtResource("1_shift")
 display_name = "Baseline Shift"
 intro_text = "Another day at the office. Fate doesn't file itself.
 
-Jeff from accounting expects results."
+Jett from accounting expects results."
 fate_count = 5
 max_fates_on_map = 1
 chance_modifier = 0.0

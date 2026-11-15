@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ScenarioData" format=3]
+
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_vf6nq"]
+
+[resource]
+script = ExtResource("1_vf6nq")
+scenario_text = "Derek is the best man at his buddies wedding. It's coming to the time of the night where he 
+will need to make a toast speech. Unfortunately all his index cards are blank. Help Derek get through his wedding toast!"
+charisma = 2
+insight = 1
+order = -1
+physical = -1
+metadata/_custom_type_script = "uid://b153hi2cfv6ba"

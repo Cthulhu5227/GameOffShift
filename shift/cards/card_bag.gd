@@ -8,6 +8,16 @@ func _enter_tree():
 	_all_cards = load_cards("res://cards/data")
 	cards = _all_cards
 
+## Every card in the game.
+func all_cards() -> Array[CardData]:
+	return _all_cards
+
+## Marks a card as in the player's hand without drawing it (e.g. picked at the start of a shift),
+## so refills won't hand out a second copy.
+func hold(card: CardData) -> void:
+	if card not in _held:
+		_held.append(card)
+
 ## Limit cards that can be pulled from per day.
 func set_pool(pool: Array[CardData]) -> void:
 	cards = _all_cards if pool.is_empty() else pool

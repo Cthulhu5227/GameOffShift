@@ -18,15 +18,21 @@ var _successes := 0
 func _ready() -> void:
     ui.fate_finished.connect(_on_fate_finished)
 
-func run_shift(shift: ShiftData) -> Dictionary:
+## `chosen`: cards the player picked for this shift. If empty, the hand is dealt at random.
+func run_shift(shift: ShiftData, chosen: Array[CardData] = []) -> Dictionary:
     _shift = shift
     _on_map = 0
     _resolved = 0
     _successes = 0
     _queue = _pick_scenarios(shift)
     card_bag.set_pool(shift.cards)
-    for i in shift.hand_size:
-        _deal_card()
+    if chosen.is_empty():
+        for i in shift.hand_size:
+            _deal_card()
+    else:
+        for card in chosen:
+            card_bag.hold(card)
+            ui.hand.add_card(card)
 
     shift_started.emit(shift)
     _fill_map()

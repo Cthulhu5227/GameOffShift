@@ -9,6 +9,12 @@ const TRAITS: Array[StringName] = [&"physical", &"insight", &"charisma", &"order
 @export var art: Texture2D # Texture
 @export_multiline var description: String # Description of card.
 @export var glow_shader: Shader
+## How light or dark this card is. Each play adds this to GameState.darkness
+## (-2 = very light, e.g. The Sun; +2 = very dark, e.g. Death).
+@export_range(-2, 2) var alignment: int = 0
+## Special cards are never offered in the start-of-shift card picker;
+## they only reach the hand through karma or particular scenarios.
+@export var special: bool = false
 ## Effects this card has in every fate, on top of any a scenario adds for it.
 @export var effects: Array[CardEffect] = []
 

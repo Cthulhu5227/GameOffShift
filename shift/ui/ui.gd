@@ -28,6 +28,7 @@ func _open_scenario(marker: Area3D, scenario: ScenarioData, chance_bonus: float)
 	marker.queue_free()
 	var popup = ScenarioUI.instantiate()
 	popup.chance_bonus = chance_bonus
+	popup.guide_hand = hand # for tutorial drag hints
 	popup.setup(scenario)
 	var outcome := {"success": false}
 	popup.rolled.connect(func(s): outcome.success = s)

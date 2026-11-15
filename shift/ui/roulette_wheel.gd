@@ -46,7 +46,9 @@ func spin_to(index: int, duration := 4.5) -> void:
 	var to_ball := top - BALL_LAPS * TAU
 	var t := create_tween()
 	t.tween_method(_animate.bind(from_wheel, to_wheel, from_ball, to_ball), 0.0, 1.0, duration)
+	Sfx.play(self, Sfx.ROULETTE_SPIN, -4.0)
 	await t.finished
+	Sfx.play(self, Sfx.FATE_LAND, -6.0)
 	spin_angle = fmod(to_wheel, TAU)
 	highlight = index
 	queue_redraw()

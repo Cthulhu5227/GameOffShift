@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ScenarioData" format=3]
+
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_vf6nq"]
+
+[resource]
+script = ExtResource("1_vf6nq")
+scenario_text = "Kevin wants a cookie from the cookie jar. Dinner is in ten minutes. His mother is in the next room.
+
+Does Kevin get away with the cookie?
+
+[i][color=#c9b97a]Jett's note:[/color] Some fates are long shots. The Fool will help, but it might not be enough. You only need two wins today, so sometimes the smart move is to save your cards and take the loss.[/i]"
+base_chance = 0.1
+physical = 1
+order = -2
+chaos = 2
+default_success = "Kevin quietly lifts the lid. Slips a cookie out and escapes into the other room. His mother doesn't know a thing."
+default_fail = "The lid clinks. \"KEVIN.\" is heard from the other room. Kevin is grounded and not allowed cookies for a whole week."
+metadata/_custom_type_script = "uid://b153hi2cfv6ba"

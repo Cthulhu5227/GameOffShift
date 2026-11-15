@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ScenarioData" format=3]
+
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_vf6nq"]
+
+[resource]
+script = ExtResource("1_vf6nq")
+scenario_text = "Kevin has a math test today. He spent hours studying for it. How will Kevin do on his test?
+
+Help Kevin pass his math test.
+
+[i][color=#c9b97a]Jett's note:[/color] See the numbers around the pentagon? They show what each fate cares about. Insight is x2 here, so it counts double. Physical is x0.25: you can't punch a math test. Think, don't punch.[/i]"
+base_chance = 0.3
+physical = -2
+insight = 2
+order = 1
+default_success = "Kevin gets a A+. He has never been so proud of anything. That evening, Kevin's mother tapes the test onto the fridge."
+default_fail = "Kevin answers every question with \"7.\" Two of twenty of them were 7."
+metadata/_custom_type_script = "uid://b153hi2cfv6ba"

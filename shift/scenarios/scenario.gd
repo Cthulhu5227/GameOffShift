@@ -6,6 +6,8 @@ signal closed
 const SUCCESS_COLOR := Color(0.45, 0.9, 0.55)
 const FAIL_COLOR := Color(0.95, 0.4, 0.4)
 const AUTO_CLOSE_SECONDS := 8.0
+const BURN_TIME := 0.9 # how long each played card takes to burn away
+const BURN_STAGGER := 0.15 # gap between each card starting to burn
 
 @onready var dim: ColorRect = %Dim
 @onready var panel: PanelContainer = %Panel
@@ -29,9 +31,14 @@ var radii := PackedFloat32Array() # web size at each pentagon corner (0..1)
 var weights := PackedFloat32Array() # how often the ball lands in each wedge
 var _last_card: CardData
 var _played_effects: Array[CardEffect] = []
+var _played_data: Array[CardData] = [] # every card played on this fate, for darkness
 var _roulette := false # set by the Wheel of Fortune: the web no longer matters
 var _roulette_wheel: RouletteWheel
 var _picks: HBoxContainer
+var guide_hand: Node # the player's hand, set by ui.gd; used for tutorial drag hints
+var _guiding := false # true while waiting for data.required_card to be played
+var _drag_hint: DragHint
+var _guided_view: CardView
 
 func setup(p_data: ScenarioData) -> Control:
 	data = p_data
@@ -61,6 +68,12 @@ func _refresh():
 	image.visible = image.texture != null
 	text.text = data.scenario_text.strip_edges()
 	outcome.text = ""
+	if data.required_card:
+		_guiding = true
+		roll.disabled = true
+		played.text = "Drag %s onto this fate." % data.required_card.display_name
+		# Wait for the popup to fade in and lay out before measuring where things are.
+		create_tween().tween_callback(_start_guide).set_delay(0.35)
 	wheel.labels = labels
 	wheel.radii = radii.duplicate()
 	_update_chance_label()
@@ -72,7 +85,47 @@ func _update_chance_label():
 	chance.text = "Chance of success: %d%%" % roundi(current_chance * 100)
 
 func _can_drop_card(_pos: Vector2, d: Variant) -> bool:
-	return not _has_rolled and not _roulette and d is Dictionary and d.has("card_view")
+	if _has_rolled or _roulette or not (d is Dictionary and d.has("card_view")):
+		return false
+	if _guiding and d.card_view.data.id != data.required_card.id:
+		return false # tutorial: only the required card can be played
+	return true
+
+## Tutorial: highlights the required card in the hand, dims the rest,
+## and loops an animation of it being dragged onto this fate.
+func _start_guide() -> void:
+	if not _guiding:
+		return
+	if guide_hand:
+		for view: CardView in guide_hand.get_cards():
+			if view.data.id == data.required_card.id:
+				_guided_view = view
+	if _guided_view == null:
+		_end_guide() # card isn't in the hand, so don't lock the player out
+		return
+	for view: CardView in guide_hand.get_cards():
+		if view == _guided_view:
+			view.set_highlight(true)
+		else:
+			view.modulate = Color(0.45, 0.45, 0.45, view.modulate.a)
+	_drag_hint = DragHint.new().setup(
+		_guided_view.data.get_art(),
+		_guided_view.get_global_rect().get_center(),
+		played_pile.get_global_rect().get_center())
+	add_child(_drag_hint)
+
+func _end_guide() -> void:
+	_guiding = false
+	roll.disabled = false
+	if _drag_hint:
+		_drag_hint.queue_free()
+		_drag_hint = null
+	if guide_hand:
+		for view: CardView in guide_hand.get_cards():
+			view.modulate = Color(1, 1, 1, view.modulate.a)
+	if is_instance_valid(_guided_view):
+		_guided_view.set_highlight(false)
+	_guided_view = null
 
 func _drop_card(_pos: Vector2, d: Variant) -> void:
 	var view: CardView = d.card_view
@@ -95,6 +148,9 @@ func apply_card(card: CardData) -> void:
 
 	current_chance = FateMath.success_chance(radii, weights)
 	_last_card = card
+	_played_data.append(card)
+	if _guiding and card.id == data.required_card.id:
+		_end_guide()
 	var delta := current_chance - before
 	var view: CardView = played_pile.add_card(card)
 	view.tooltip_text = "%s %+d%%" % [card.display_name, roundi(delta * 100)]
@@ -118,12 +174,23 @@ func _on_roll_pressed():
 		return
 	_has_rolled = true
 	roll.disabled = true
+	_burn_played_cards() # not awaited: cards burn while the wheel spins
 
 	# Decide the outcome first; the ball animation just shows it.
 	var r := FateMath.roll(radii, weights)
 	await wheel.roll_to(r.point, r.wedge)
 	var t: StringName = CardData.TRAITS[r.wedge]
 	_show_result(r.success, String(t).capitalize(), t)
+
+## Burns every card in the played pile, one after another. Await it to wait until they're all gone.
+func _burn_played_cards() -> void:
+	var views: Array[CardView] = played_pile.get_cards()
+	if views.is_empty():
+		return
+	# Start them all now with staggered delays; the last one finishes last, so await that.
+	for i in views.size() - 1:
+		views[i].burn(BURN_TIME, i * BURN_STAGGER)
+	await views.back().burn(BURN_TIME, (views.size() - 1) * BURN_STAGGER)
 
 ## Swaps the fate pentagon for a roulette wheel and the Spin button for colour bets.
 func enter_roulette() -> void:
@@ -186,6 +253,7 @@ func _on_pick(pick: RouletteMath.Pick) -> void:
 	for b: Button in _picks.get_children():
 		b.disabled = true
 	chance.text = "You bet on %s." % RouletteMath.NAMES[pick]
+	_burn_played_cards() # not awaited: cards burn while the wheel spins
 
 	var index := RouletteMath.spin()
 	await _roulette_wheel.spin_to(index)
@@ -199,6 +267,7 @@ func _show_result(success: bool, label: String, t: StringName) -> void:
 	result.text = "%s / %s" % ["SUCCESS" if success else "FAILED", label]
 	result.add_theme_color_override("font_color", SUCCESS_COLOR if success else FAIL_COLOR)
 	outcome.text = data.get_outcome_text(t, _last_card, success)
+	GameState.record_fate(data, _played_data, success)
 
 	roll.text = "Continue"
 	roll.show()

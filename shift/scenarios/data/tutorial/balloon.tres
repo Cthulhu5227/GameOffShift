@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ScenarioData" format=3]
+
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_vf6nq"]
+[ext_resource type="Resource" path="res://cards/data/the_chariot.tres" id="2_chariot"]
+
+[resource]
+script = ExtResource("1_vf6nq")
+scenario_text = "Kevin has let go of his balloon. It is drifting away. Kevin looks up at it longingly.
+
+Ensure Kevin gets his balloon back!
+
+[i][color=#c9b97a]Jett's note:[/color] Drag a card from your hand onto this fate. Each card grows the white web towards its traits. This one needs Physical, so try The Chariot. Then hit Spin. If the ball lands in the web, you succeed.[/i]"
+base_chance = 0.35
+required_card = ExtResource("2_chariot")
+physical = 2
+default_success = "The wind catches the balloon just before it reaches the branches and drops the string right back into Kevin's hand. A smile appears on Kevins face."
+default_fail = "The balloon escapes into the sky. Kevin waves goodbye to it. He seems weirdly fine about it."
+metadata/_custom_type_script = "uid://b153hi2cfv6ba"

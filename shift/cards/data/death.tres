@@ -16,3 +16,5 @@ insight = 0
 charisma = 0
 order = 0
 chaos = 2
+alignment = 2
+special = true

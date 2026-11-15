@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ShiftData" format=3]
+
+[ext_resource type="Script" path="res://story/shift_data.gd" id="1_shift"]
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="2_scen"]
+[ext_resource type="Script" uid="uid://cmf86vjcjdi4m" path="res://cards/card_data.gd" id="3_card"]
+[ext_resource type="Resource" path="res://scenarios/data/stuck_cat.tres" id="4_cat"]
+[ext_resource type="Resource" path="res://scenarios/data/lost_wallet.tres" id="5_wallet"]
+
+
+
+[resource]
+script = ExtResource("1_shift")
+display_name = "Saturday"
+intro_text = "Welcome to your first shift as a fate crisis worker!"
+scenarios = Array[ExtResource("2_scen")]([ExtResource("4_cat"), ExtResource("5_wallet")])
+max_fates_on_map = 1
+hand_size = 4
+draw_per_fate = 0
+quota = 1

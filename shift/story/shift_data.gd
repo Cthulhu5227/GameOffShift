@@ -12,8 +12,12 @@ extends Resource
 @export_range(0, 23) var start_hour: int = 9
 @export_range(0, 59) var start_minute: int = 0
 
-## Shown when the shift starts, e.g. a memo from Jeff.
+## Shown when the shift starts, e.g. a memo from Jett.
 @export_multiline var intro_text: String = ""
+
+## Whether this day's results add to darkness. Turn off for tutorial days
+## so a rough first try doesn't change which path the story takes.
+@export var affects_story: bool = true
 
 @export_group("Fates")
 
@@ -32,8 +36,20 @@ extends Resource
 
 @export_group("Cards")
 
-## Cards dealt at the start of the shift.
+## Cards dealt at the start of the shift (or picked, if the player chooses).
 @export_range(1, 15) var hand_size: int = 6
+
+## Story mode: the player chooses `hand_size` cards from `cards` (or every card if
+## that's empty) before the shift starts. Special cards are never offered.
+## Turn off for a fixed or random hand, e.g. the tutorial.
+@export var let_player_choose: bool = true
+
+## Tutorial: cards the player must pick in the card picker. They pulse until taken;
+## other cards can only fill whatever slots are left (none, if this fills the hand).
+@export var required_picks: Array[CardData] = []
+
+## Note shown on the card picker, e.g. Jett explaining the choice. BBCode allowed.
+@export_multiline var picker_hint: String = ""
 
 ## Extra cards drawn each time a fate is resolved (0 = no refills).
 @export_range(0, 5) var draw_per_fate: int = 0
@@ -46,7 +62,7 @@ extends Resource
 
 @export_group("Quota")
 
-## Successes needed to keep Jeff happy. 0 = no quota.
+## Successes needed to keep Jett happy. 0 = no quota.
 @export_range(0, 20) var quota: int = 3
 
 

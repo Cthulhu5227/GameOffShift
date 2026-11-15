@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ScenarioData" format=3]
+
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_vf6nq"]
+
+[resource]
+script = ExtResource("1_vf6nq")
+scenario_text = "Kevin has asked his parents for a pet every day this year. Today Kevin has made a slideshow.
+
+Will Kevin get a pet?
+
+[i][color=#c9b97a]Jett's note:[/color] You can play more than one card on a fate to grow the web further. Your cards don't come back tomorrow, so if this is the one that matters, spend them here.[/i]"
+base_chance = 0.3
+charisma = 2
+order = 1
+chaos = -1
+default_success = "Kevin gets a dog. He names it Fish. They are inseparable."
+default_fail = "Kevin gets a goldfish. He names it Dog. It is not the same."
+metadata/_custom_type_script = "uid://b153hi2cfv6ba"

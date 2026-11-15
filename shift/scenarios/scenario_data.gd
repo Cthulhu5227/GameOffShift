@@ -7,6 +7,13 @@ const MULTIPLIERS := {-2: 0.25, -1: 0.5, 0: 1.0, 1: 1.5, 2: 2.0}
 @export_file("*.png", "*.jpg") var scenario_img: String
 @export_multiline var scenario_text: String
 @export_range(0.0, 1.0) var base_chance: float = 0.25
+## The goal is to harm someone (e.g. "Keep him in bed so everyone fails!").
+## Succeeding adds darkness; for kind fates, failing adds darkness instead.
+@export var cruel: bool = false
+## Tutorial: if set, this is the only card that can be played on this fate, Spin is locked
+## until it is, and the hand highlights it with a "drag it here" animation.
+## Ignored if the card isn't in the player's hand.
+@export var required_card: CardData
 
 @export_group("Trait Weights")
 @export_range(-2, 2) var physical: int = 0
