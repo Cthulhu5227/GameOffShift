@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://sdbp2fiql4g7"]
+
+[ext_resource type="Shader" uid="uid://cia4c3a17tr1d" path="res://assets/shaders/tent.gdshader" id="1_0wk2t"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0wk2t")
+shader_parameter/base_color = Color(0.04, 0.06, 0.03, 1)
+shader_parameter/rim_color = Color(0.35, 0.55, 0.25, 1)
+shader_parameter/rim_power = 3.0
+shader_parameter/roughness_val = 0.25
+shader_parameter/sway_amount = 0.4
+shader_parameter/sway_speed = 1.2
+shader_parameter/sway_waves = 1.5
+shader_parameter/root_fade_end = 0.50000002375
+shader_parameter/phase = 0.0
+shader_parameter/use_instance_custom = false
+shader_parameter/debug_gradient = false

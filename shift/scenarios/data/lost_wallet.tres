@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_vf6nq"]
 [ext_resource type="Script" uid="uid://bnkisbi5wffhr" path="res://scenarios/card_outcome.gd" id="2_outcome"]
 [ext_resource type="Script" uid="uid://b0536uwafjm4g" path="res://cards/effects/aura_effect.gd" id="3_aura"]
+[ext_resource type="Script" uid="uid://c0vls7d2ivamo" path="res://cards/card_effect.gd" id="3_ef7ix"]
 [ext_resource type="Resource" path="res://cards/data/the_high_priestess.tres" id="4_priestess"]
-[ext_resource type="Shader" path="res://cards/shaders/fate_holy_flame.gdshader" id="5_flame"]
+[ext_resource type="Shader" uid="uid://dapfgarv82j75" path="res://cards/shaders/fate_holy_flame.gdshader" id="5_flame"]
 
 [sub_resource type="Resource" id="Aura_priestess"]
 script = ExtResource("3_aura")
@@ -13,7 +14,7 @@ shader = ExtResource("5_flame")
 [sub_resource type="Resource" id="Outcome_priestess"]
 script = ExtResource("2_outcome")
 card = ExtResource("4_priestess")
-effects = Array[ExtResource("3_aura")]([SubResource("Aura_priestess")])
+effects = Array[ExtResource("3_ef7ix")]([SubResource("Aura_priestess")])
 
 [resource]
 script = ExtResource("1_vf6nq")
@@ -24,26 +25,4 @@ insight = 2
 order = 1
 chaos = 2
 card_outcomes = Array[ExtResource("2_outcome")]([SubResource("Outcome_priestess")])
-; the_fool = -0.696
-; the_magician = 0.716
-; the_high_priestess = 0.48
-; the_empress = 0.34299999999999997
-; the_emperor = 0.17500000000000004
-; the_hierophant = 0.30400000000000005
-; the_lovers = -0.618
-; the_chariot = -0.6759999999999999
-; strength = -0.029000000000000026
-; the_hermit = 0.40200000000000014
-; wheel_of_fortune = 0.98
-; justice = 0.5390000000000001
-; the_hanged_man = -0.265
-; death = -0.030000000000000027
-; temperance = 0.5390000000000001
-; the_devil = -0.265
-; the_tower = 0.4610000000000001
-; the_star = 0.34299999999999997
-; the_moon = 0.40200000000000014
-; the_sun = 0.48
-; judgement = 0.30400000000000005
-; the_world = 0.2450000000000001
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"

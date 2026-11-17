@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://didu270narbkt"]
+
+[ext_resource type="PackedScene" uid="uid://brnh6r1o3sthw" path="res://assets/dm/dm.tscn" id="1_dxppu"]
+[ext_resource type="Script" uid="uid://b7gwaegy4u8on" path="res://world/camera_3d.gd" id="1_gy3sr"]
+
+[sub_resource type="Environment" id="Environment_gba2p"]
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_562oe"]
+
+[sub_resource type="Compositor" id="Compositor_70nlx"]
+
+[node name="test_world" type="Node3D" unique_id=732755694]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1667977724]
+environment = SubResource("Environment_gba2p")
+camera_attributes = SubResource("CameraAttributesPractical_562oe")
+compositor = SubResource("Compositor_70nlx")
+
+[node name="DM" parent="." unique_id=41463896 instance=ExtResource("1_dxppu")]
+transform = Transform3D(-0.08715577, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, -0.08715577, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1505667001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.7972918)
+current = true
+script = ExtResource("1_gy3sr")

@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://brnh6r1o3sthw"]
+
+[ext_resource type="Script" uid="uid://c0ryk7qxbtiuk" path="res://assets/dm/dm.gd" id="1_4b67d"]
+[ext_resource type="PackedScene" uid="uid://dsye06v0qki8k" path="res://assets/models/Tents.glb" id="2_qd8o8"]
+[ext_resource type="Material" uid="uid://sdbp2fiql4g7" path="res://assets/shaders/tent.tres" id="3_ame0w"]
+[ext_resource type="Material" uid="uid://bry84uy2asxwa" path="res://assets/shaders/tent_weak.tres" id="4_3hbl3"]
+[ext_resource type="ArrayMesh" uid="uid://coqlliyiisijx" path="res://assets/models/tent1.res" id="5_jcu4c"]
+[ext_resource type="Script" uid="uid://dwk7vhljhks5m" path="res://assets/dm/tent_scatter.gd" id="6_fw11s"]
+[ext_resource type="ArrayMesh" uid="uid://pnxdsdy7vbl2" path="res://assets/models/tent2.res" id="7_nvsrd"]
+[ext_resource type="ArrayMesh" uid="uid://hihv8e5il8j7" path="res://assets/models/tent3.res" id="8_27xoa"]
+[ext_resource type="ArrayMesh" uid="uid://c3wxd6dhwavi4" path="res://assets/models/tent4.res" id="9_xsntq"]
+[ext_resource type="ArrayMesh" uid="uid://dne247p4dijc" path="res://assets/models/tent5.res" id="10_oikda"]
+[ext_resource type="ArrayMesh" uid="uid://bie25h6ha86b6" path="res://assets/models/tent6.res" id="11_8u8um"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n5om7"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="MultiMesh" id="MultiMesh_sibra"]
+transform_format = 1
+use_custom_data = true
+instance_count = 5
+mesh = ExtResource("5_jcu4c")
+buffer = PackedFloat32Array(-0.53704715, -0.6019696, 0.6148679, -0.48494878, 0.37573457, 0.48799428, 0.8059371, -0.6356458, -0.7741146, 0.65447974, -0.03538831, 0.027910903, 0.047453605, 0.6730987, 0, 0, 0.919047, -0.6758147, -0.43414423, 0.28454572, -0.28201845, -0.88920057, 0.7871734, -0.5159274, -0.752112, -0.49239296, -0.82567006, 0.54115874, 0.07454179, 0.72766405, 0, 0, -0.8002073, 0.20016256, -0.49787256, 0.41339976, 0.4673098, 0.6993293, -0.46992978, 0.39019772, 0.26374933, -0.6317812, -0.67791057, 0.56289107, 0.56513244, 0.82810354, 0, 0, 0.15592267, -1.0396318, -0.06696925, 0.050860014, 0.92583495, 0.10723497, 0.49087834, -0.37279886, -0.4776495, -0.13151973, 0.9296153, -0.70599884, 0.21490642, 0.68901646, 0, 0, -0.20075028, 1.0890865, -0.63905674, 0.3998496, 0.5263479, 0.66035897, 0.9600456, -0.60068816, 1.1478068, -0.11233975, -0.55201685, 0.34538984, 0.09860621, 0.6336703, 0, 0)
+
+[sub_resource type="MultiMesh" id="MultiMesh_8qfg4"]
+transform_format = 1
+use_custom_data = true
+instance_count = 5
+mesh = ExtResource("11_8u8um")
+buffer = PackedFloat32Array(-0.13982083, 0.8737656, -0.6966113, 0.49484858, -1.1141595, -0.055025905, 0.15460977, -0.10982944, 0.085919596, 0.70837075, 0.87127036, -0.6189204, 0.10996279, 0.04630808, 0, 0, 0.27426136, 0.8030725, 0.46327725, -0.38333496, -0.6623572, -0.16832437, 0.6839007, -0.56588817, 0.6487172, -0.51138246, 0.5024185, -0.41572213, 0.73595184, 0.597119, 0, 0, 0.16779271, 0.745843, 0.2618976, -0.2592723, 0.72428757, -0.037803873, -0.3563775, 0.35280514, -0.31666964, 0.30873227, -0.67633665, 0.6695569, 0.79781264, 0.2592942, 0, 0, 0.5043939, 0.5424137, 0.62893456, -0.5178059, 0.22234616, -0.7971679, 0.5091859, -0.41921613, 0.80020857, -0.12039731, -0.5379177, 0.44287118, 0.43460974, 0.23774026, 0, 0, 0.56885433, 0.847981, -0.4705153, 0.3347968, 0.48993975, -0.7220548, -0.7089767, 0.5044748, -0.83690834, 0.15367812, -0.73486006, 0.52289224, 0.78191644, 0.6503224, 0, 0)
+
+[sub_resource type="FogMaterial" id="FogMaterial_gba2p"]
+density = 1.5
+albedo = Color(0, 0, 0, 1)
+
+[node name="DM" type="CharacterBody3D" unique_id=41463896]
+script = ExtResource("1_4b67d")
+
+[node name="Tents" parent="." unique_id=1492412193 instance=ExtResource("2_qd8o8")]
+
+[node name="Skeleton3D" parent="Tents/core" parent_id_path=PackedInt32Array(1492412193, 1666790091) index="0" unique_id=1050250901]
+bones/1/rotation = Quaternion(0, 0, 0.041987672, 0.9991182)
+bones/2/rotation = Quaternion(0.040532086, -0.001528447, -0.037651766, 0.9984675)
+bones/3/rotation = Quaternion(0.08738429, -0.0054560187, -0.062076412, 0.9942237)
+bones/4/rotation = Quaternion(-0.18028778, 0.013805432, -0.17819151, 0.9672402)
+bones/5/rotation = Quaternion(-0.29370403, 0.4760228, 0.23742253, 0.79421085)
+bones/6/rotation = Quaternion(0.29589328, -0.32393488, -0.2811924, 0.85348946)
+bones/7/rotation = Quaternion(0.12067971, -0.055603743, 0.2322241, 0.9635438)
+bones/8/rotation = Quaternion(0.20014004, 0.07975466, 0.6310601, 0.74521565)
+bones/9/rotation = Quaternion(0.23538624, -0.09395953, -0.09492352, 0.96268094)
+bones/10/rotation = Quaternion(-0.3055495, -0.26474008, -0.559734, 0.72336036)
+bones/11/rotation = Quaternion(0.12677726, 0.12335432, 0.16724968, 0.96991694)
+bones/12/rotation = Quaternion(0.033861417, 0.033300754, 0.70038867, 0.7121799)
+bones/13/rotation = Quaternion(0.15304019, -0.015864054, -0.16085649, 0.97491145)
+bones/14/rotation = Quaternion(-0.15415117, -0.0037512395, -0.03138967, 0.9875415)
+bones/15/rotation = Quaternion(-0.24977559, -0.12216799, 0.3958727, 0.87519825)
+bones/16/rotation = Quaternion(-0.09425355, 0.1010916, -0.2260843, 0.9642524)
+bones/17/rotation = Quaternion(0.076951906, -0.02247483, 0.1661987, 0.9828282)
+bones/18/rotation = Quaternion(0.21059532, -0.08064954, -0.25482535, 0.9403241)
+bones/19/rotation = Quaternion(-0.18455642, -0.04079644, -0.18127081, 0.96509874)
+bones/20/rotation = Quaternion(0.0014767773, -0.010115794, 0.9894604, -0.14444281)
+bones/21/rotation = Quaternion(0.96583736, -0.026134953, 0.14017595, 0.2163932)
+bones/22/rotation = Quaternion(-0.46321014, -0.24869989, 0.08746537, 0.8461291)
+bones/23/rotation = Quaternion(-0.008172184, 0.3434378, 0.12464324, 0.93083185)
+bones/24/rotation = Quaternion(0.34931803, -0.017268788, -0.52446645, 0.77628195)
+bones/25/rotation = Quaternion(0.028472777, -0.08987018, -0.07599663, 0.99264157)
+bones/26/rotation = Quaternion(0.1346898, 0.024293665, 0.31949946, 0.93765056)
+bones/27/rotation = Quaternion(0.8191681, -0.5329762, 0.20441878, -0.055794783)
+bones/28/rotation = Quaternion(-0.6618519, 0.66738707, 0.08248552, -0.33127436)
+bones/29/rotation = Quaternion(-0.6263303, 0.017321171, -0.024357356, 0.7789847)
+bones/30/rotation = Quaternion(-0.051121242, -0.00044588695, 0.006207586, 0.998673)
+bones/31/rotation = Quaternion(-0.31539765, -0.0028457548, -0.043204565, 0.94797134)
+bones/32/rotation = Quaternion(0.022950305, 0.006661663, -0.044346895, 0.99873036)
+bones/33/rotation = Quaternion(0.02036083, -0.008765454, 0.13561185, 0.9905141)
+bones/34/rotation = Quaternion(-0.22816618, 0.1467742, -0.058649305, 0.9607069)
+bones/35/rotation = Quaternion(-0.041922186, -0.065952435, -0.37135997, 0.9251944)
+bones/36/rotation = Quaternion(0.21799134, 0.107769825, -0.1895905, 0.9512734)
+bones/37/rotation = Quaternion(0.040536385, 0.10644528, 0.33130357, 0.9366239)
+bones/38/rotation = Quaternion(0.3747877, 0.009940733, 0.02951267, 0.9265876)
+bones/39/rotation = Quaternion(-0.29377076, 0.037814848, 0.0477203, 0.95393485)
+bones/40/rotation = Quaternion(-0.45596984, 0.06917893, -0.1469326, 0.87505233)
+bones/41/rotation = Quaternion(0.3689511, -0.18198724, 0.36691388, 0.8343441)
+bones/42/rotation = Quaternion(0.1824977, -0.07972176, -0.17317975, 0.9645454)
+bones/43/rotation = Quaternion(-0.2622704, -0.024358185, -0.33852053, 0.90334094)
+bones/44/rotation = Quaternion(-0.11863185, -0.03255308, 0.32857192, 0.9364333)
+bones/45/rotation = Quaternion(0.61572874, 0.06120219, 0.67113733, 0.40829784)
+bones/46/rotation = Quaternion(-0.37278348, -0.14334288, 0.29978806, 0.8663789)
+bones/47/rotation = Quaternion(0.52291274, -0.2718246, 0.537053, 0.6035294)
+bones/48/rotation = Quaternion(0.16668041, -0.024159793, -0.34677285, 0.922704)
+bones/49/rotation = Quaternion(-0.57470375, 0.08288761, -0.19358072, 0.7908045)
+bones/50/rotation = Quaternion(-0.07996027, 0.035899438, -0.30298498, 0.9489561)
+bones/51/rotation = Quaternion(0.20062415, -0.08261552, 0.18224292, 0.9590163)
+bones/52/rotation = Quaternion(0.5623351, -0.4779222, -0.060534265, 0.67209023)
+bones/53/rotation = Quaternion(0.055970393, -0.11060945, 0.5360233, 0.8350521)
+bones/54/rotation = Quaternion(-0.4651458, 0.08935555, 0.25633436, 0.84258395)
+bones/55/rotation = Quaternion(0.18630277, -0.251497, -0.10455637, 0.94398546)
+bones/56/rotation = Quaternion(0.19063435, -0.27347183, 0.13096274, 0.93365973)
+bones/57/rotation = Quaternion(0.14807673, 0.7517266, -0.3763036, 0.52093774)
+bones/58/rotation = Quaternion(-0.015546082, -0.6760865, -0.20130442, 0.70861983)
+bones/59/rotation = Quaternion(0.1904246, -0.022208221, -0.28295067, 0.9397788)
+bones/60/rotation = Quaternion(0.35675105, 0.32595378, 0.15779431, 0.8611526)
+
+[node name="Icosphere" parent="Tents/core/Skeleton3D/Bone" parent_id_path=PackedInt32Array(1492412193, 710464445) index="0" unique_id=142575298]
+material_override = SubResource("StandardMaterial3D_n5om7")
+material_overlay = ExtResource("3_ame0w")
+
+[node name="t0" parent="Tents/core/Skeleton3D" index="1" unique_id=1246428616]
+material_override = ExtResource("3_ame0w")
+
+[node name="background" type="Node3D" parent="." unique_id=1340224894]
+
+[node name="MultiMeshInstance3D1" type="MultiMeshInstance3D" parent="background" unique_id=1818391759]
+material_override = ExtResource("4_3hbl3")
+multimesh = SubResource("MultiMesh_sibra")
+script = ExtResource("6_fw11s")
+tentacle_mesh = ExtResource("5_jcu4c")
+
+[node name="MultiMeshInstance3D2" type="MultiMeshInstance3D" parent="background" unique_id=1629606859]
+material_override = ExtResource("4_3hbl3")
+script = ExtResource("6_fw11s")
+tentacle_mesh = ExtResource("7_nvsrd")
+rng_seed = 2
+
+[node name="MultiMeshInstance3D3" type="MultiMeshInstance3D" parent="background" unique_id=1022543578]
+material_override = ExtResource("4_3hbl3")
+script = ExtResource("6_fw11s")
+tentacle_mesh = ExtResource("8_27xoa")
+rng_seed = 3
+
+[node name="MultiMeshInstance3D4" type="MultiMeshInstance3D" parent="background" unique_id=651915165]
+material_override = ExtResource("4_3hbl3")
+script = ExtResource("6_fw11s")
+tentacle_mesh = ExtResource("9_xsntq")
+rng_seed = 4
+
+[node name="MultiMeshInstance3D5" type="MultiMeshInstance3D" parent="background" unique_id=1231381239]
+material_override = ExtResource("4_3hbl3")
+script = ExtResource("6_fw11s")
+tentacle_mesh = ExtResource("10_oikda")
+rng_seed = 5
+
+[node name="MultiMeshInstance3D6" type="MultiMeshInstance3D" parent="background" unique_id=1076083671]
+material_override = ExtResource("4_3hbl3")
+multimesh = SubResource("MultiMesh_8qfg4")
+script = ExtResource("6_fw11s")
+tentacle_mesh = ExtResource("11_8u8um")
+rng_seed = 12
+
+[node name="FogVolume" type="FogVolume" parent="." unique_id=1485949313]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+shape = 0
+material = SubResource("FogMaterial_gba2p")
+
+[editable path="Tents"]

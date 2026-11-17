@@ -1,15 +1,15 @@
-[gd_resource type="Resource" script_class="StoryData" format=3]
+[gd_resource type="Resource" script_class="StoryData" format=3 uid="uid://cxxc5k2v4bxwm"]
 
-[ext_resource type="Script" path="res://story/story_data.gd" id="1_story"]
+[ext_resource type="Script" uid="uid://dq6cmh5w0xacf" path="res://story/story_data.gd" id="1_story"]
 [ext_resource type="Resource" path="res://story/data/monday.tres" id="3_mon"]
 [ext_resource type="Resource" path="res://story/data/tuesday.tres" id="4_tue"]
 [ext_resource type="Resource" path="res://story/data/wednesday.tres" id="5_wed"]
 [ext_resource type="Resource" path="res://story/data/thursday.tres" id="6_thur"]
 [ext_resource type="Resource" path="res://story/data/friday.tres" id="7_fri"]
-[ext_resource type="PackedScene" path="res://story/cutscenes/walk_cutscene.tscn" id="8_walk"]
+[ext_resource type="PackedScene" path="res://story/cutscenes/dm_cutscene.tscn" id="8_walk"]
 [ext_resource type="Resource" path="res://story/data/saturday.tres" id="9_sat"]
 [ext_resource type="Resource" path="res://story/data/sunday.tres" id="10_sun"]
 
 [resource]
 script = ExtResource("1_story")
-beats = [ExtResource("8_walk"), ExtResource("3_mon"), ExtResource("8_walk"), ExtResource("4_tue"), ExtResource("5_wed"), ExtResource("6_thur"), ExtResource("7_fri"), ExtResource("9_sat"), ExtResource("10_sun")]
+beats = Array[Resource]([ExtResource("3_mon"), ExtResource("8_walk"), ExtResource("4_tue"), ExtResource("8_walk"), ExtResource("5_wed"), ExtResource("6_thur"), ExtResource("7_fri"), ExtResource("9_sat"), ExtResource("10_sun")])

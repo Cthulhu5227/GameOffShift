@@ -1,6 +1,8 @@
-[gd_resource type="Resource" script_class="ShiftData" format=3]
+[gd_resource type="Resource" script_class="ShiftData" format=3 uid="uid://c65dsbjv7ot4o"]
 
-[ext_resource type="Script" path="res://story/shift_data.gd" id="1_shift"]
+[ext_resource type="Script" uid="uid://cmf86vjcjdi4m" path="res://cards/card_data.gd" id="1_1xp51"]
+[ext_resource type="Script" uid="uid://wmjrs3u6dhul" path="res://story/shift_data.gd" id="1_shift"]
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="2_tf4an"]
 
 [resource]
 script = ExtResource("1_shift")
@@ -8,10 +10,4 @@ display_name = "Baseline Shift"
 intro_text = "Another day at the office. Fate doesn't file itself.
 
 Jett from accounting expects results."
-fate_count = 5
 max_fates_on_map = 1
-chance_modifier = 0.0
-hand_size = 6
-draw_per_fate = 0
-keep_leftover_cards = false
-quota = 3
