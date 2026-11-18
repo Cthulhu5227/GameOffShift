@@ -15,10 +15,19 @@ var mode: Mode = Mode.STORY
 
 var story_index := 0
 
+signal karma_changed(value: int)
+
 ## The player's karma across the week. Higher is better: kind choices and light cards
 ## raise it, cruel choices and dark cards lower it. Hidden from the player;
 ## StoryBranch beats use it to pick which path the story takes.
-var karma := KARMA_START
+var karma := KARMA_START:
+	set(value):
+		karma = value
+		karma_changed.emit(karma)
+
+## The ending the player last reached (e.g. &"good_ending"), or empty if none yet.
+## Set by the Ending cutscene when it plays.
+var last_ending: StringName = &""
 
 ## Set per shift by the story director from ShiftData.affects_story.
 var track_karma := true

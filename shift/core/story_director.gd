@@ -21,14 +21,17 @@ func run_story(story: StoryData) -> void:
 
     for i in range(GameState.story_index, story.beats.size()):
         GameState.story_index = i
-        await play_beat(story.beats[i], "beat %d" % i)
+        if await play_beat(story.beats[i], "beat %d" % i):
+            print("Story ended at beat %d: %s" % [i, GameState.last_ending])
+            break
 
     GameState.story_index = 0
     get_tree().change_scene_to_file(MAIN_MENU)
 
 ## Plays one beat: a day, a cutscene, or a branch (which plays its chosen beats in turn).
 ## `where` is only for log messages, e.g. "beat 3 > 1".
-func play_beat(beat: Resource, where: String) -> void:
+## Returns true if an Ending was played, meaning the story is over.
+func play_beat(beat: Resource, where: String) -> bool:
     if beat is ShiftData:
         await play_day_intro(beat)
         var chosen: Array[CardData] = []
@@ -38,14 +41,16 @@ func play_beat(beat: Resource, where: String) -> void:
         var result: Dictionary = await shift_manager.run_shift(beat, chosen)
         print("%s over: %d successes, quota met: %s, karma: %d" % [beat.display_name, result.successes, result.quota_met, GameState.karma])
     elif beat is PackedScene:
-        await play_cutscene(beat)
+        return await play_cutscene(beat)
     elif beat is StoryBranch:
         print("Branch at %s: karma %d vs threshold %d -> %s path" % [where, GameState.karma, beat.threshold, "dark" if beat.is_dark() else "light"])
         var path: Array[Resource] = beat.pick()
         for j in path.size():
-            await play_beat(path[j], "%s > %d" % [where, j])
+            if await play_beat(path[j], "%s > %d" % [where, j]):
+                return true
     else:
         push_warning("Story %s is not a ShiftData, cutscene scene or StoryBranch: %s" % [where, beat])
+    return false
 
 func run_endless() -> void:
     while true:
@@ -82,11 +87,14 @@ func play_day_intro(shift: ShiftData) -> void:
     await intro.finished
     intro.queue_free()
 
-func play_cutscene(scene: PackedScene) -> void:
+## Returns true if the cutscene was an Ending (the story is over).
+func play_cutscene(scene: PackedScene) -> bool:
     if scene == null:
-        return
+        return false
 
     var cutscene: Cutscene = scene.instantiate()
+    var is_ending := cutscene is Ending
     ui.cutscene_layer.add_child(cutscene)
     await cutscene.finished
     cutscene.queue_free()
+    return is_ending

@@ -12,10 +12,16 @@ const ScenarioUI = preload("res://scenarios/scenario.tscn")
 @onready var card_bag: CardBag = $"../CardBag"
 @onready var cutscene_layer: Control = $CutsceneLayer
 @onready var markers: Node3D = $"../Markers"
+@onready var karma_label: Label = %KarmaLabel
 
 func _ready() -> void:
 	menu_button.pressed.connect(pause_menu.open)
 	hand.card_played.connect(_on_card_played)
+	GameState.karma_changed.connect(_update_karma)
+	_update_karma(GameState.karma) # show the starting value right away
+
+func _update_karma(value: int) -> void:
+	karma_label.text = "Karma: %d" % value
 
 func spawn_fate(scenario: ScenarioData, chance_bonus := 0.0) -> void:
 	var marker = ScenarioMarker.instantiate()

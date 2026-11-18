@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://story/endings/ending.tscn" id="1_ending"]
+
+[node name="BadEnding" instance=ExtResource("1_ending")]
+id = &"bad_ending"
+title = "Bad Ending"
+text = "Placeholder: things went wrong. Write the bad ending here."
+title_color = Color(0.85, 0.55, 0.45, 1)
