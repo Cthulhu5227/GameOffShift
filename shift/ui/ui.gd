@@ -41,6 +41,11 @@ func _open_scenario(marker: Area3D, scenario: ScenarioData, chance_bonus: float)
 	popup.closed.connect(func(): fate_finished.emit(outcome.success))
 	scenario_layer.add_child(popup)
 
+## Removes every fate marker still waiting on the map.
+func clear_fates() -> void:
+	for marker in markers.get_children():
+		marker.queue_free()
+
 func discard_hand() -> void:
 	for view in hand.get_cards():
 		card_bag.return_card(view.data)

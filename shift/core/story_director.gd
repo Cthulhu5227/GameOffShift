@@ -16,8 +16,10 @@ func _ready() -> void:
         run_endless()
 
 func run_story(story: StoryData) -> void:
+    GameState.story_detour = []
     if GameState.story_index == 0:
         GameState.karma = GameState.KARMA_START # fresh week
+        GameState.story_flags.clear()
 
     for i in range(GameState.story_index, story.beats.size()):
         GameState.story_index = i
@@ -40,10 +42,18 @@ func play_beat(beat: Resource, where: String) -> bool:
         GameState.track_karma = beat.affects_story
         var result: Dictionary = await shift_manager.run_shift(beat, chosen)
         print("%s over: %d successes, quota met: %s, karma: %d" % [beat.display_name, result.successes, result.quota_met, GameState.karma])
+        if not GameState.story_detour.is_empty():
+            # A card effect (StoryDetourEffect) cut the day short and picked what comes next.
+            var detour: Array[Resource] = GameState.story_detour
+            GameState.story_detour = []
+            print("Detour after %s: %d beats" % [beat.display_name, detour.size()])
+            for j in detour.size():
+                if await play_beat(detour[j], "%s > detour %d" % [where, j]):
+                    return true
     elif beat is PackedScene:
         return await play_cutscene(beat)
     elif beat is StoryBranch:
-        print("Branch at %s: karma %d vs threshold %d -> %s path" % [where, GameState.karma, beat.threshold, "dark" if beat.is_dark() else "light"])
+        print("Branch at %s: %s -> %s path" % [where, beat.describe(), "dark" if beat.is_dark() else "light"])
         var path: Array[Resource] = beat.pick()
         for j in path.size():
             if await play_beat(path[j], "%s > %d" % [where, j]):

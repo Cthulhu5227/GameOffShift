@@ -14,9 +14,17 @@ const FADE_OUT := 0.3
 @onready var memo: Label = %Memo
 @onready var hint: Label = %Hint
 
+## Glitched intro (ShiftData.glitched_intro): how often the text re-scrambles,
+## how many letters are garbled at a time, and what they turn into.
+const GLITCH_INTERVAL := 0.07
+const GLITCH_AMOUNT := 0.35
+const GLITCH_CHARS := "#%&@$?!*/\\<>[]{}~^=+0123456789XIVL"
+
 var _shift: ShiftData
 var _sequence: Tween
 var _fading := false
+var _glitch_name := ""
+var _glitch_timer := 0.0
 
 func setup(shift: ShiftData) -> DayIntro:
 	_shift = shift
@@ -29,8 +37,12 @@ func _ready() -> void:
 	for c in _shift.display_name.to_upper():
 		letters.append(c)
 	var spaced := " ".join(letters)
-	day_label.install_effect(RichTextFadeIn.new())
-	day_label.text = "[center][fadein delay=%s fade=%s]%s[/fadein][/center]" % [LETTER_DELAY, LETTER_FADE, spaced]
+	if _shift.glitched_intro:
+		_glitch_name = spaced
+		_glitch() # _process keeps it scrambling
+	else:
+		day_label.install_effect(RichTextFadeIn.new())
+		day_label.text = "[center][fadein delay=%s fade=%s]%s[/fadein][/center]" % [LETTER_DELAY, LETTER_FADE, spaced]
 
 	var start := _shift.start_hour * 60 + _shift.start_minute
 	clock.text = _clock_text(start - CLOCK_TICKS)
@@ -48,9 +60,12 @@ func _ready() -> void:
 	_sequence = t
 	t.tween_interval(spaced.length() * LETTER_DELAY + LETTER_FADE)
 	t.tween_property(clock, "modulate:a", 1.0, 0.4)
-	for m in range(start - CLOCK_TICKS + 1, start + 1):
-		t.tween_interval(TICK_SECONDS)
-		t.tween_callback(_set_clock.bind(m))
+	if _shift.glitched_intro:
+		t.tween_interval(TICK_SECONDS * CLOCK_TICKS) # the clock just scrambles instead of ticking
+	else:
+		for m in range(start - CLOCK_TICKS + 1, start + 1):
+			t.tween_interval(TICK_SECONDS)
+			t.tween_callback(_set_clock.bind(m))
 	t.tween_property(shift_start, "modulate:a", 1.0, 0.25)
 	if memo.text != "":
 		t.tween_interval(0.3)
@@ -58,6 +73,26 @@ func _ready() -> void:
 	t.tween_property(hint, "modulate:a", 1.0, 0.4)
 	t.tween_interval(2.0 + memo.text.length() * 0.04) 
 	t.tween_callback(finish)
+
+func _process(delta: float) -> void:
+	if _glitch_name == "":
+		return
+	_glitch_timer += delta
+	if _glitch_timer >= GLITCH_INTERVAL:
+		_glitch_timer = 0.0
+		_glitch()
+
+## Re-scrambles the day name and the clock.
+func _glitch() -> void:
+	var out := ""
+	for c in _glitch_name:
+		if c != " " and randf() < GLITCH_AMOUNT:
+			out += GLITCH_CHARS[randi() % GLITCH_CHARS.length()]
+		else:
+			out += c
+	day_label.text = "[center]%s[/center]" % out
+	clock.text = "=== %d%d:%d%d %s ===" % [randi() % 10, randi() % 10, randi() % 10, randi() % 10,
+		["AM", "PM", "??", "--"][randi() % 4]]
 
 func _set_clock(total_minutes: int) -> void:
 	clock.text = _clock_text(total_minutes)

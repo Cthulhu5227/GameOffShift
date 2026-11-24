@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="ScenarioData" format=3]
+
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_scen"]
+[ext_resource type="Script" path="res://scenarios/card_outcome.gd" id="2_outcome"]
+[ext_resource type="Script" path="res://cards/card_effect.gd" id="3_effect"]
+[ext_resource type="Script" path="res://cards/effects/force_result_effect.gd" id="4_force"]
+[ext_resource type="Script" path="res://cards/effects/story_detour_effect.gd" id="5_detour"]
+[ext_resource type="Resource" path="res://cards/data/the_fool.tres" id="6_fool"]
+[ext_resource type="Resource" path="res://story/data/ending_day.tres" id="7_ending_day"]
+[ext_resource type="PackedScene" path="res://story/endings/bad_ending.tscn" id="8_bad"]
+
+[sub_resource type="Resource" id="Resource_force_fail"]
+script = ExtResource("4_force")
+success = false
+
+[sub_resource type="Resource" id="Resource_detour"]
+script = ExtResource("5_detour")
+trigger = 2
+beats = Array[Resource]([ExtResource("7_ending_day"), ExtResource("8_bad")])
+
+[sub_resource type="Resource" id="Resource_fool_outcome"]
+script = ExtResource("2_outcome")
+card = ExtResource("6_fool")
+fail_text = "Placeholder: Kevin takes the jump he shouldn't have. He doesn't get up. Write The Fool's fatal outcome here."
+effects = Array[ExtResource("3_effect")]([SubResource("Resource_force_fail"), SubResource("Resource_detour")])
+
+[resource]
+script = ExtResource("1_scen")
+scenario_text = "Placeholder: Kevin is in high school now, and he's out mountain biking with friends. The trail ahead has a jump nobody has tried.
+
+Help Kevin make it down the trail safely."
+base_chance = 0.3
+physical = 2
+order = 1
+chaos = -1
+default_success = "Placeholder: Kevin makes it down the trail in one piece."
+default_fail = "Placeholder: Kevin wipes out, but walks away with a few scrapes."
+card_outcomes = Array[ExtResource("2_outcome")]([SubResource("Resource_fool_outcome")])
+metadata/_custom_type_script = "uid://b153hi2cfv6ba"

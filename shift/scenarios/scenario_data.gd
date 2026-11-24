@@ -3,6 +3,8 @@ extends Resource
 
 const MULTIPLIERS := {-2: 0.25, -1: 0.5, 0: 1.0, 1: 1.5, 2: 2.0}
 
+enum ForcedResult { FAIR, ALWAYS_SUCCEED, ALWAYS_FAIL }
+
 @export_group("Basic Info")
 @export_file("*.png", "*.jpg") var scenario_img: String
 @export_multiline var scenario_text: String
@@ -14,6 +16,18 @@ const MULTIPLIERS := {-2: 0.25, -1: 0.5, 0: 1.0, 1: 1.5, 2: 2.0}
 ## until it is, and the hand highlights it with a "drag it here" animation.
 ## Ignored if the card isn't in the player's hand.
 @export var required_card: CardData
+## Story: rig this fate so the spin always succeeds or always fails, whatever cards
+## are played. (To rig only one card on a fate, use a ForceResultEffect in card_outcomes.)
+@export var forced_result: ForcedResult = ForcedResult.FAIR
+## Story: if set, whether this fate succeeded is remembered for the rest of the week
+## under this name (GameState.story_flags), so a later StoryBranch can check it.
+## e.g. &"tuesday_first_date"
+@export var story_flag: StringName
+## Story: this fate only shows up if every flag listed here went the way given
+## (true = that fate succeeded, false = it failed or never happened).
+## Leave empty for a fate that always shows up. Checked when the day starts.
+## e.g. {&"tuesday_first_date": true, &"tuesday_best_friend": false}
+@export var required_flags: Dictionary[StringName, bool] = {}
 
 @export_group("Trait Weights")
 @export_range(-2, 2) var physical: int = 0
@@ -38,6 +52,13 @@ const MULTIPLIERS := {-2: 0.25, -1: 0.5, 0: 1.0, 1: 1.5, 2: 2.0}
 @export_multiline var order_fail: String
 @export_multiline var chaos_success: String
 @export_multiline var chaos_fail: String
+
+## Whether this fate's required_flags all match what happened earlier this week.
+func is_available() -> bool:
+	for flag in required_flags:
+		if GameState.flag_succeeded(flag) != required_flags[flag]:
+			return false
+	return true
 
 func get_multiplier(t: StringName) -> float:
 	return MULTIPLIERS[get(t)]

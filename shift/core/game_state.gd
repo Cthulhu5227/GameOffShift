@@ -29,6 +29,19 @@ var karma := KARMA_START:
 ## Set by the Ending cutscene when it plays.
 var last_ending: StringName = &""
 
+## Beats a StoryDetourEffect wants to play next. When set, the current day ends after
+## its fate closes and the story director plays these instead.
+var story_detour: Array[Resource] = []
+
+## Results of fates that have a ScenarioData.story_flag: flag name -> true (succeeded)
+## or false (failed). A flag that's missing means that fate never happened this week.
+## Cleared at the start of each week.
+var story_flags: Dictionary[StringName, bool] = {}
+
+## Whether the fate with this story flag succeeded this week (false if it failed or never happened).
+func flag_succeeded(flag: StringName) -> bool:
+	return story_flags.get(flag, false)
+
 ## Set per shift by the story director from ShiftData.affects_story.
 var track_karma := true
 
@@ -36,6 +49,9 @@ var track_karma := true
 ## Cards add their own karma (light cards are positive, dark cards negative),
 ## then the result adds more depending on whether the fate's goal was cruel.
 func record_fate(scenario: ScenarioData, cards: Array[CardData], success: bool) -> void:
+	if scenario.story_flag != &"":
+		story_flags[scenario.story_flag] = success
+		print("Story flag %s = %s" % [scenario.story_flag, success])
 	if not track_karma:
 		return
 	var change := 0

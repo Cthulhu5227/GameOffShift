@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ScenarioData" format=3]
+
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_scen"]
+
+[resource]
+script = ExtResource("1_scen")
+scenario_text = "Placeholder: Kevin has worked up the nerve to ask someone out, and tonight is the date.
+
+Help Kevin's first date go well."
+base_chance = 0.3
+story_flag = &"tuesday_first_date"
+charisma = 2
+insight = 1
+physical = -1
+default_success = "Placeholder: the date goes great. They agree to see each other again."
+default_fail = "Placeholder: the date is a disaster. There won't be a second one."
+metadata/_custom_type_script = "uid://b153hi2cfv6ba"

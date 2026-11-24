@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ScenarioData" format=3]
+
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_scen"]
+[ext_resource type="Resource" path="res://cards/data/death.tres" id="2_death"]
+
+[resource]
+script = ExtResource("1_scen")
+scenario_text = "Placeholder: the fate for the Ending Day after Kevin dies. Write it here.
+
+[i]Only Death can be played.[/i]"
+base_chance = 0.5
+required_card = ExtResource("2_death")
+default_success = "Placeholder: Ending Day success text."
+default_fail = "Placeholder: Ending Day fail text."
+metadata/_custom_type_script = "uid://b153hi2cfv6ba"

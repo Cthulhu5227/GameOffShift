@@ -32,6 +32,7 @@ var weights := PackedFloat32Array() # how often the ball lands in each wedge
 var _last_card: CardData
 var _played_effects: Array[CardEffect] = []
 var _played_data: Array[CardData] = [] # every card played on this fate, for karma
+var forced_success: Variant = null # set by ForceResultEffect: true/false rigs the spin, null = fair
 var _roulette := false # set by the Wheel of Fortune: the web no longer matters
 var _roulette_wheel: RouletteWheel
 var _picks: HBoxContainer
@@ -64,6 +65,9 @@ func _refresh():
 		radii.append(r0)
 		labels.append("%s x%s" % [String(t).capitalize(), String.num(data.get_multiplier(t))])
 	current_chance = FateMath.success_chance(radii, weights)
+	match data.forced_result:
+		ScenarioData.ForcedResult.ALWAYS_SUCCEED: forced_success = true
+		ScenarioData.ForcedResult.ALWAYS_FAIL: forced_success = false
 	image.texture = load(data.scenario_img) if data.scenario_img != "" else null
 	image.visible = image.texture != null
 	text.text = data.scenario_text.strip_edges()
@@ -178,6 +182,13 @@ func _on_roll_pressed():
 
 	# Decide the outcome first; the ball animation just shows it.
 	var r := FateMath.roll(radii, weights)
+	if forced_success != null:
+		# Re-roll until the ball lands where the rigged result says, so the animation matches.
+		for i in 500:
+			if r.success == forced_success:
+				break
+			r = FateMath.roll(radii, weights)
+		r.success = forced_success # in case the web made it impossible
 	await wheel.roll_to(r.point, r.wedge)
 	var t: StringName = CardData.TRAITS[r.wedge]
 	_show_result(r.success, String(t).capitalize(), t)
@@ -256,11 +267,16 @@ func _on_pick(pick: RouletteMath.Pick) -> void:
 	_burn_played_cards() # not awaited: cards burn while the wheel spins
 
 	var index := RouletteMath.spin()
+	if forced_success != null:
+		for i in 500:
+			if (RouletteMath.colour_of(index) == pick) == forced_success:
+				break
+			index = RouletteMath.spin()
 	await _roulette_wheel.spin_to(index)
 	var landed := RouletteMath.colour_of(index)
 	_picks.hide()
 	var label := "%s %d" % [RouletteMath.NAMES[landed], RouletteMath.POCKETS[index]]
-	_show_result(landed == pick, label, &"chaos")
+	_show_result(landed == pick if forced_success == null else forced_success, label, &"chaos")
 
 ## Shows the result, swaps in the Continue button and starts the auto-close timer.
 func _show_result(success: bool, label: String, t: StringName) -> void:
@@ -268,6 +284,8 @@ func _show_result(success: bool, label: String, t: StringName) -> void:
 	result.add_theme_color_override("font_color", SUCCESS_COLOR if success else FAIL_COLOR)
 	outcome.text = data.get_outcome_text(t, _last_card, success)
 	GameState.record_fate(data, _played_data, success)
+	for e in _played_effects:
+		e.on_rolled(self, success)
 
 	roll.text = "Continue"
 	roll.show()
