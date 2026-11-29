@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://g6jdl6qage8w"]
+
+[ext_resource type="Script" uid="uid://b7gwaegy4u8on" path="res://world/camera_3d.gd" id="1_ije50"]
+[ext_resource type="MeshLibrary" path="res://assets/models/buildings/city.meshlib" id="3_r0wdp"]
+[ext_resource type="Script" uid="uid://b4i1r6gkhekl" path="res://world/camera_rig.gd" id="3_rig"]
+[ext_resource type="PackedScene" uid="uid://c1j5o5skgjw6i" path="res://ui/ui.tscn" id="4_6xv73"]
+[ext_resource type="PackedScene" uid="uid://535a1hlgbxwh" path="res://scenarios/scenario_bag.tscn" id="5_r0wdp"]
+[ext_resource type="PackedScene" path="res://cards/card_bag.tscn" id="6_wl1qo"]
+[ext_resource type="Script" uid="uid://blnd3huhonmge" path="res://core/shift_manager.gd" id="7_0lvih"]
+[ext_resource type="Script" uid="uid://cjqnrckutk0sa" path="res://core/story_director.gd" id="8_22mv1"]
+[ext_resource type="Script" uid="uid://cmbuvyjug1qvk" path="res://world/city_markers.gd" id="9_markers"]
+
+[sub_resource type="Environment" id="Environment_6fth7"]
+background_mode = 1
+background_color = Color(0.01, 0.01, 0.015, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.22, 0.2, 0.3, 1)
+ambient_light_energy = 0.6
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.9
+glow_bloom = 0.05
+glow_hdr_threshold = 0.9
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_562oe"]
+
+[sub_resource type="Compositor" id="Compositor_70nlx"]
+
+[node name="test_world" type="Node3D" unique_id=732755694]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1667977724]
+environment = SubResource("Environment_6fth7")
+camera_attributes = SubResource("CameraAttributesPractical_562oe")
+compositor = SubResource("Compositor_70nlx")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=1873402219 node_paths=PackedStringArray("bounds_grid")]
+script = ExtResource("3_rig")
+bounds_grid = NodePath("../GridMap")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=1505667001]
+transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0, 30, 25)
+current = true
+script = ExtResource("1_ije50")
+
+[node name="GridMap" type="GridMap" parent="." unique_id=910899474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh_library = ExtResource("3_r0wdp")
+cell_size = Vector3(4, 1, 4)
+cell_center_y = false
+data = {
+"cells": PackedInt32Array(-65537, 0, 8, -65541, 0, 8, -131065, 0, 8, -131071, 65531, 8, -131072, 65526, 8, -131065, 65528, 8, -65544, 65530, 8, -65540, 65528, 7, -65539, 65532, 7, -65542, 65529, 4, -65542, 65527, 4, -131068, 65532, 4, -131069, 2, 4, -131068, 65526, 4, -65540, 65523, 4, -131071, 65521, 4, -131066, 65521, 4, -131059, 65524, 4, -131057, 65530, 4, -131057, 0, 4, -131057, 7, 4, -131058, 8, 4, -131061, 65533, 4, -131061, 65526, 4, -131060, 6, 4, -131063, 8, 4, -131063, 9, 4, -131069, 13, 4, -131071, 13, 4, -65540, 65519, 4, -65547, 65522, 4, -65547, 65532, 4, -65546, 8, 4, -65542, 15, 4)
+}
+metadata/_editor_floor_ = Vector3(0, -2, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=290957302]
+transform = Transform3D(1, 0, 0, 0, -0.60535693, 0.79595417, 0, -0.79595417, -0.60535693, 0, 32.974762, -45)
+light_color = Color(0.6, 0.75, 0.9, 1)
+light_energy = 0.8
+
+[node name="UI" parent="." unique_id=1655379285 instance=ExtResource("4_6xv73")]
+
+[node name="ScenarioBag" parent="." unique_id=2107763649 instance=ExtResource("5_r0wdp")]
+
+[node name="CardBag" parent="." unique_id=1981252409 instance=ExtResource("6_wl1qo")]
+
+[node name="ShiftManager" type="Node" parent="." unique_id=786961064]
+script = ExtResource("7_0lvih")
+
+[node name="StoryDirector" type="Node" parent="." unique_id=1653924516]
+script = ExtResource("8_22mv1")
+
+[node name="Markers" type="Node3D" parent="." unique_id=1698937415 node_paths=PackedStringArray("grid")]
+script = ExtResource("9_markers")
+grid = NodePath("../GridMap")

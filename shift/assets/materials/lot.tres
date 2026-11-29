@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dx34mv6ap31pn"]
+
+[ext_resource type="Shader" uid="uid://cgupi7jxkt6g2" path="res://assets/shaders/city_shaders/prop.gdshader" id="1_754uf"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_754uf")
+shader_parameter/color = Color(0.42512116, 0.42514545, 0.4495288, 1)

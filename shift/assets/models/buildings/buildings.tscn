@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://qx8s0g6ahvbn"]
+
+[ext_resource type="PackedScene" uid="uid://64eunuccqbx2" path="res://assets/models/Buildings.glb" id="1_o2kyw"]
+[ext_resource type="Material" uid="uid://cpw3cnxgxmyig" path="res://assets/materials/building.tres" id="2_bldg"]
+[ext_resource type="Material" uid="uid://rustjjdg12n3" path="res://assets/materials/road.tres" id="3_road"]
+[ext_resource type="Material" uid="uid://0lu0retiagv3" path="res://assets/materials/grass.tres" id="4_grass"]
+[ext_resource type="Material" uid="uid://dx34mv6ap31pn" path="res://assets/materials/lot.tres" id="5_lot"]
+
+[node name="Buildings" unique_id=546033203 instance=ExtResource("1_o2kyw")]
+
+[node name="Empty" parent="." index="0"]
+surface_material_override/0 = ExtResource("5_lot")
+
+[node name="grass" parent="." index="1"]
+surface_material_override/0 = ExtResource("4_grass")
+
+[node name="Road" parent="." index="3"]
+surface_material_override/0 = ExtResource("3_road")
+
+[node name="shop" parent="." index="4"]
+surface_material_override/0 = ExtResource("2_bldg")
+
+[node name="shop_stairwell" parent="." index="5"]
+surface_material_override/0 = ExtResource("2_bldg")
+surface_material_override/1 = ExtResource("5_lot")
+
+[node name="SkyScraper" parent="." index="6"]
+surface_material_override/0 = ExtResource("2_bldg")
+
+[node name="small_building_roof" parent="." index="7"]
+surface_material_override/0 = ExtResource("2_bldg")
+
+[node name="Stairwell" parent="." index="8"]
+surface_material_override/0 = ExtResource("5_lot")

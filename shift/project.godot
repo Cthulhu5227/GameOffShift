@@ -20,6 +20,7 @@ config/windows_native_icon="res://icon_tower.ico"
 
 MusicPlayer="*res://core/music_player.gd"
 GameState="*res://core/game_state.gd"
+EldritchDirector="*res://core/eldritch_director.gd"
 
 [display]
 
@@ -39,3 +40,22 @@ theme/custom="res://theme.tres"
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+
+[shader_globals]
+
+focus_pos={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+cursor_pos={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+eldritch={
+"type": "float",
+"value": 0.0
+}
+world_curve={
+"type": "float",
+"value": 0.0
+}

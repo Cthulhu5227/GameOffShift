@@ -22,3 +22,6 @@ export_credentials.cfg
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Blender auto-backups
+*.blend1

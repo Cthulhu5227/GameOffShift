@@ -21,8 +21,12 @@ func spawn_fate(scenario: ScenarioData, chance_bonus := 0.0) -> void:
 	var marker = ScenarioMarker.instantiate()
 	marker.clicked.connect(_open_scenario.bind(marker, scenario, chance_bonus))
 	markers.add_child(marker)
-	# Random spot on the ground (X/Z; Y is up). Set after add_child so global_position works.
-	marker.global_position = Vector3(randf_range(-1.5, 1.5), 0.0, randf_range(-1.5, 1.5))
+	if markers.has_method("place"):
+		# City scenes: the Markers node (CityMarkers) puts it above a building.
+		markers.place(marker)
+	else:
+		# Random spot on the ground (X/Z; Y is up). Set after add_child so global_position works.
+		marker.global_position = Vector3(randf_range(-1.5, 1.5), 0.0, randf_range(-1.5, 1.5))
 
 func _open_scenario(marker: Area3D, scenario: ScenarioData, chance_bonus: float) -> void:
 	marker.queue_free()
