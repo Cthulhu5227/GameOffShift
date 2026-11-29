@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ScenarioData" format=3]
+
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_scen"]
+
+[resource]
+script = ExtResource("1_scen")
+scenario_text = "Placeholder: some older kids have been picking on Kevin at school. They're waiting by his locker again.
+
+Help Kevin deal with the bullies."
+base_chance = 0.3
+charisma = 1
+physical = 1
+order = 1
+chaos = -1
+default_success = "Placeholder: Kevin stands his ground and the bullies leave him alone."
+default_fail = "Placeholder: Kevin's having another rough day at school."
+metadata/_custom_type_script = "uid://b153hi2cfv6ba"

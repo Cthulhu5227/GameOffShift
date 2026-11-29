@@ -12,10 +12,16 @@ const ScenarioUI = preload("res://scenarios/scenario.tscn")
 @onready var card_bag: CardBag = $"../CardBag"
 @onready var cutscene_layer: Control = $CutsceneLayer
 @onready var markers: Node3D = $"../Markers"
+@onready var karma_label: Label = %KarmaLabel
 
 func _ready() -> void:
 	menu_button.pressed.connect(pause_menu.open)
 	hand.card_played.connect(_on_card_played)
+	GameState.karma_changed.connect(_update_karma)
+	_update_karma(GameState.karma) # show the starting value right away
+
+func _update_karma(value: int) -> void:
+	karma_label.text = "Karma: %d" % value
 
 func spawn_fate(scenario: ScenarioData, chance_bonus := 0.0) -> void:
 	var marker = ScenarioMarker.instantiate()
@@ -38,6 +44,11 @@ func _open_scenario(marker: Area3D, scenario: ScenarioData, chance_bonus: float)
 	popup.rolled.connect(func(s): outcome.success = s)
 	popup.closed.connect(func(): fate_finished.emit(outcome.success))
 	scenario_layer.add_child(popup)
+
+## Removes every fate marker still waiting on the map.
+func clear_fates() -> void:
+	for marker in markers.get_children():
+		marker.queue_free()
 
 func discard_hand() -> void:
 	for view in hand.get_cards():

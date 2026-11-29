@@ -3,17 +3,22 @@
 [ext_resource type="Script" path="res://story/shift_data.gd" id="1_shift"]
 [ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="2_scen"]
 [ext_resource type="Script" uid="uid://cmf86vjcjdi4m" path="res://cards/card_data.gd" id="3_card"]
-[ext_resource type="Resource" path="res://scenarios/data/stuck_cat.tres" id="4_cat"]
-[ext_resource type="Resource" path="res://scenarios/data/lost_wallet.tres" id="5_wallet"]
-
-
+[ext_resource type="Resource" path="res://scenarios/data/story/wednesday/date_and_friend.tres" id="6_both"]
+[ext_resource type="Resource" path="res://scenarios/data/story/wednesday/date_only.tres" id="7_date"]
+[ext_resource type="Resource" path="res://scenarios/data/story/wednesday/friend_only.tres" id="8_friend"]
+[ext_resource type="Resource" path="res://scenarios/data/story/wednesday/alone.tres" id="9_alone"]
+[ext_resource type="Resource" path="res://scenarios/data/story/wednesday/alone_new_friend.tres" id="13_new_friend"]
+[ext_resource type="Resource" path="res://scenarios/data/story/wednesday/alone_new_date.tres" id="14_new_date"]
+[ext_resource type="Resource" path="res://scenarios/data/story/wednesday/university.tres" id="10_uni"]
+[ext_resource type="Resource" path="res://scenarios/data/story/wednesday/moves_out.tres" id="11_move"]
+[ext_resource type="Resource" path="res://scenarios/data/story/wednesday/trip_abroad.tres" id="12_trip"]
 
 [resource]
 script = ExtResource("1_shift")
 display_name = "Wednesday"
 intro_text = "Welcome to your first shift as a fate crisis worker!"
-scenarios = Array[ExtResource("2_scen")]([ExtResource("4_cat"), ExtResource("5_wallet")])
+scenarios = Array[ExtResource("2_scen")]([ExtResource("6_both"), ExtResource("7_date"), ExtResource("8_friend"), ExtResource("9_alone"), ExtResource("13_new_friend"), ExtResource("14_new_date"), ExtResource("10_uni"), ExtResource("11_move"), ExtResource("12_trip")])
 max_fates_on_map = 1
-hand_size = 4
+hand_size = 7
 draw_per_fate = 0
 quota = 1

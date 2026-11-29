@@ -12,6 +12,10 @@ extends Resource
 @export_range(0, 23) var start_hour: int = 9
 @export_range(0, 59) var start_minute: int = 0
 
+## Scrambles the day's title card: the name and clock keep flickering through
+## garbled characters (e.g. the Ending Day after a death).
+@export var glitched_intro: bool = false
+
 ## Shown when the shift starts, e.g. a memo from Jett.
 @export_multiline var intro_text: String = ""
 
@@ -25,6 +29,7 @@ extends Resource
 @export_range(1, 20) var fate_count: int = 5
 
 ## Fixed fates, in order (for Story). Leave empty to pick at random.
+## Fates whose required_flags don't match this week's results are skipped.
 @export var scenarios: Array[ScenarioData] = []
 
 ## How many fate markers can be on the map at the same time.
@@ -66,6 +71,12 @@ extends Resource
 @export_range(0, 20) var quota: int = 3
 
 
+## The fixed fates that apply this week (see ScenarioData.required_flags).
+func get_available_scenarios() -> Array[ScenarioData]:
+	var available: Array[ScenarioData] = []
+	available.assign(scenarios.filter(func(s: ScenarioData): return s.is_available()))
+	return available
+
 ## The number of fates this shift will actually have.
 func get_fate_count() -> int:
-	return scenarios.size() if not scenarios.is_empty() else fate_count
+	return get_available_scenarios().size() if not scenarios.is_empty() else fate_count

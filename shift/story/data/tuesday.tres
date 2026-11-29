@@ -3,15 +3,18 @@
 [ext_resource type="Script" path="res://story/shift_data.gd" id="1_shift"]
 [ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="2_scen"]
 [ext_resource type="Script" uid="uid://cmf86vjcjdi4m" path="res://cards/card_data.gd" id="3_card"]
-[ext_resource type="Resource" path="res://scenarios/data/stuck_cat.tres" id="4_cat"]
-[ext_resource type="Resource" path="res://scenarios/data/lost_wallet.tres" id="5_wallet"]
+[ext_resource type="Resource" path="res://scenarios/data/story/tuesday/mountain_biking.tres" id="6_bike"]
+[ext_resource type="Resource" path="res://scenarios/data/story/tuesday/sports_team.tres" id="7_sports"]
+[ext_resource type="Resource" path="res://scenarios/data/story/tuesday/bullied.tres" id="9_bullied"]
+[ext_resource type="Resource" path="res://scenarios/data/story/tuesday/first_date.tres" id="11_date"]
+[ext_resource type="Resource" path="res://scenarios/data/story/tuesday/best_friend.tres" id="12_friend"]
 
 
 [resource]
 script = ExtResource("1_shift")
 display_name = "Tuesday"
 intro_text = "Welcome to your first shift as a fate crisis worker!"
-scenarios = Array[ExtResource("2_scen")]([ExtResource("4_cat"), ExtResource("5_wallet")])
+scenarios = Array[ExtResource("2_scen")]([ExtResource("6_bike"), ExtResource("7_sports"), ExtResource("9_bullied"),ExtResource("11_date"), ExtResource("12_friend")])
 max_fates_on_map = 1
 hand_size = 4
 draw_per_fate = 0
