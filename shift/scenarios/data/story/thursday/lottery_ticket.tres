@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ScenarioData" format=3]
+
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_scen"]
+
+[resource]
+script = ExtResource("1_scen")
+scenario_text = "Kevin decides to buy a lottery ticket.
+
+Does Kevin win anything?"
+base_chance = 0.3
+story_flag = &"thursday_lottery"
+order = -2
+chaos = 2
+default_success = "The day the lottery numbers are called kevin is off by one singular number. But he still won $20!"
+default_fail = "Kevin doesn't get a single number that was on his ticket. Maybe next time he thinks..."
+metadata/_custom_type_script = "uid://b153hi2cfv6ba"

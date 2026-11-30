@@ -13,17 +13,32 @@
 [ext_resource type="Resource" path="res://story/data/thursday_alone.tres" id="11_thur_alone"]
 [ext_resource type="Resource" path="res://story/data/evil_end_day.tres" id="12_evil_day"]
 [ext_resource type="PackedScene" path="res://story/endings/evil_ending.tscn" id="13_evil"]
+[ext_resource type="Resource" path="res://story/data/friday_alone.tres" id="14_fri_alone"]
+[ext_resource type="Resource" path="res://story/data/bad_end_day.tres" id="15_bad_day"]
+[ext_resource type="PackedScene" path="res://story/endings/bad_ending.tscn" id="16_bad"]
+
+[sub_resource type="Resource" id="Branch_thu_new_date"]
+script = ExtResource("2_branch")
+flag = &"thursday_new_date"
+light_beats = Array[Resource]([ExtResource("7_fri"), ExtResource("9_sat"), ExtResource("10_sun")])
+dark_beats = Array[Resource]([ExtResource("14_fri_alone"), ExtResource("15_bad_day"), ExtResource("16_bad")])
+
+[sub_resource type="Resource" id="Branch_thu_new_friend"]
+script = ExtResource("2_branch")
+flag = &"thursday_new_friend"
+light_beats = Array[Resource]([ExtResource("7_fri"), ExtResource("9_sat"), ExtResource("10_sun")])
+dark_beats = Array[Resource]([SubResource("Branch_thu_new_date")])
 
 [sub_resource type="Resource" id="Branch_new_date"]
 script = ExtResource("2_branch")
 flag = &"wednesday_new_date"
-light_beats = Array[Resource]([ExtResource("6_thur"), ExtResource("7_fri"), ExtResource("9_sat"), ExtResource("10_sun")])
+light_beats = Array[Resource]([ExtResource("6_thur"), SubResource("Branch_thu_new_friend")])
 dark_beats = Array[Resource]([ExtResource("11_thur_alone"), ExtResource("12_evil_day"), ExtResource("13_evil")])
 
 [sub_resource type="Resource" id="Branch_new_friend"]
 script = ExtResource("2_branch")
 flag = &"wednesday_new_friend"
-light_beats = Array[Resource]([ExtResource("6_thur"), ExtResource("7_fri"), ExtResource("9_sat"), ExtResource("10_sun")])
+light_beats = Array[Resource]([ExtResource("6_thur"), SubResource("Branch_thu_new_friend")])
 dark_beats = Array[Resource]([SubResource("Branch_new_date")])
 
 [sub_resource type="Resource" id="Branch_best_friend"]

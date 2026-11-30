@@ -4,8 +4,9 @@
 
 [resource]
 script = ExtResource("1_scen")
-scenario_text = "TODO: Thursday, shared (every path) fate 1."
+scenario_text = "TODO: Alone Friday, part 1 of 4. This fate always fails, whatever card is played."
 base_chance = 0.3
-default_success = "TODO: success text."
-default_fail = "TODO: fail text."
+forced_result = 2
+default_success = "(never shown: this fate always fails)"
+default_fail = "TODO: fail text for part 1."
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"

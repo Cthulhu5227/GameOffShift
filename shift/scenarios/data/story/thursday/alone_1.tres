@@ -4,12 +4,18 @@
 
 [resource]
 script = ExtResource("1_scen")
-scenario_text = "TODO: Thursday, Alone (a Wednesday retry worked) fate 1."
+scenario_text = "Kevin meets a girl at his work and they start to really hit it off. Kevin goes to ask her out.
+
+Will Kevin succeed with asking her out?"
 base_chance = 0.3
+story_flag = &"thursday_new_date"
 required_flags = Dictionary[StringName, bool]({
 &"tuesday_best_friend": false,
 &"tuesday_first_date": false
 })
-default_success = "TODO: success text."
-default_fail = "TODO: fail text."
+charisma = 2
+insight = 1
+physical = -1
+default_success = "She accetps! Kevin takes her out to a nice restaurant and they really hit it off. Kevin and her continue to go out more and more."
+default_fail = "When Kevin goes to ask her out he chokes on his words and ends up just asking her about her day."
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"

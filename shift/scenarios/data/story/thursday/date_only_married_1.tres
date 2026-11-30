@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_scen")
-scenario_text = "TODO: Thursday, date yes, friend no, married fate 1."
+scenario_text = ""
 base_chance = 0.3
 required_flags = Dictionary[StringName, bool]({
 &"tuesday_best_friend": false,
