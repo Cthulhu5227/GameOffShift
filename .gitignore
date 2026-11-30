@@ -7,3 +7,6 @@ desktop.ini
 
 # Local run helper
 run.ps1
+
+# Exported game builds
+/build/

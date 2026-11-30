@@ -18,7 +18,6 @@ effects = Array[ExtResource("3_ef7ix")]([SubResource("Aura_priestess")])
 
 [resource]
 script = ExtResource("1_vf6nq")
-scenario_img = "uid://bqy0t3qitxsjj"
 scenario_text = "Jimmy has lost his wallet. Help jim find it, jackass. "
 physical = -1
 insight = 2

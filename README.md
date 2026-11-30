@@ -1,36 +1,35 @@
-# GameOffShift 
-
 # Fate Shifter (WIP)
 
-> *Divine the divine's plan, all while keep Jeff from accounting off your back!*
+> *Divine the divine's plan, all while keeping Jeff from accounting off your back!*
 
-a month-long, open-source game jam running November 1 to December 1, S2026.
+Our entry for **GitHub Game Off 2026**
 
 **Theme:** `Shift`
-**Play it:** [itch.io page](#)
+**Play it:** [itch.io page](#) *(coming soon)*
+
+![Fate Shifter: the city at night with a hand of tarot cards](docs/screenshot.png)
 
 ---
 
 ## About the Game
-Card game
 
-### How to Play
+ A city sits in front of you, dotted with *fates*: small moments in one person's life, like popping a balloon, passing a math test or going on a first date. Each fate has a chance of going well, and you nudge that chance with tarot cards.
 
+## Running from Source
 
-## Current game loop
-- Player is confronted with a senario
-- Player chooses a tarot card (or doesn't choose any)
-- Player waits for random outcome of scenario, with chances being changed by cards played
-- Maybe??? character interacts with others in office. 
+bruhhhhhhhhh
 
 
 ## Team
 
 | Name |
 | ---- |
-| Jett | 
-| Will| 
-| Michael| 
-|Merrick| 
-|Michael|
+| Jett |
+| Will |
+| Michael 1 |
+| Merrick |
+| Michael 2 |
 
+## License
+
+[MIT](LICENSE)

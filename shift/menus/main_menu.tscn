@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://bqava7mv066be"]
 
 [ext_resource type="Script" uid="uid://ced4kml78yptw" path="res://menus/main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://menus/menu_backdrop.tscn" id="2_backdrop"]
+[ext_resource type="Shader" path="res://menus/vignette.gdshader" id="3_vignette"]
+[ext_resource type="PackedScene" uid="uid://bk0fqlv71his1" path="res://cards/hand.tscn" id="5_hand"]
+[ext_resource type="PackedScene" path="res://menus/menu_card.tscn" id="6_card"]
+
+[sub_resource type="ShaderMaterial" id="Mat_vignette"]
+shader = ExtResource("3_vignette")
 
 [node name="MainMenu" type="Control" unique_id=577246783]
 layout_mode = 3
@@ -9,64 +16,67 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_menu")
 
-[node name="Background" type="ColorRect" parent="." unique_id=799713487]
+[node name="Backdrop" parent="." instance=ExtResource("2_backdrop")]
+
+[node name="Vignette" type="ColorRect" parent="."]
+material = SubResource("Mat_vignette")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.067, 0.059, 0.18, 1)
+mouse_filter = 2
 
-[node name="Center" type="CenterContainer" parent="." unique_id=449616042]
+[node name="Left" type="VBoxContainer" parent="."]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = 9
 anchor_bottom = 1.0
-grow_horizontal = 2
+offset_left = 48.0
+offset_top = 28.0
+offset_right = 488.0
+offset_bottom = -28.0
 grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
 
-[node name="VBox" type="VBoxContainer" parent="Center" unique_id=142233225]
-custom_minimum_size = Vector2(320, 0)
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Title" type="Label" parent="Center/VBox" unique_id=1874138619]
+[node name="Title" type="Label" parent="Left"]
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
 text = "Fate Shifter"
 horizontal_alignment = 1
 
-[node name="Spacer" type="Control" parent="Center/VBox" unique_id=373538452]
-custom_minimum_size = Vector2(0, 24)
-layout_mode = 2
-
-[node name="StoryButton" type="Button" parent="Center/VBox" unique_id=1074985990]
+[node name="Caption" type="RichTextLabel" parent="."]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 54)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-text = "Story"
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 340.0
+offset_top = -310.0
+offset_right = -340.0
+offset_bottom = -250.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"MutedRichText"
+mouse_filter = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
 
-[node name="EndlessButton" type="Button" parent="Center/VBox" unique_id=591931681]
+[node name="Hand" parent="." instance=ExtResource("5_hand")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 54)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-text = "Endless"
-
-[node name="CardsButton" type="Button" parent="Center/VBox" unique_id=1977800443]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 54)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-text = "Cards"
-
-[node name="QuitButton" type="Button" parent="Center/VBox" unique_id=1477694051]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 54)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-text = "Quit"
+layout_mode = 1
+card_scene = ExtResource("6_card")
+card_spacing = 130.0
+fan_degrees = 5.0
+arc_drop = 6.0
+bottom_margin = 28.0
+hover_lift = 40.0
+hover_scale = 1.12
+card_scale = 1.2

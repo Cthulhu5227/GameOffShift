@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="ScenarioData" format=3]
+[gd_resource type="Resource" script_class="ScenarioData" format=3 uid="uid://d3y2yfq1830sb"]
 
+[ext_resource type="Script" uid="uid://bnkisbi5wffhr" path="res://scenarios/card_outcome.gd" id="1_gyufd"]
 [ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_scen"]
 
 [resource]
@@ -8,7 +9,6 @@ scenario_text = "Kevin has been considering for a long time whether he should mo
 
 Does Kevin move out?"
 base_chance = 0.3
-order = 2
 physical = 1
 charisma = -1
 default_success = "Kevin found a resonably priced basement suite that fits his budget. He is officially moving out!"
