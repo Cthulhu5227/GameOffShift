@@ -36,6 +36,9 @@ func spawn_fate(scenario: ScenarioData, chance_bonus := 0.0) -> void:
 
 func _open_scenario(marker: Area3D, scenario: ScenarioData, chance_bonus: float) -> void:
 	marker.queue_free()
+	if scenario.granted_card:
+		card_bag.hold(scenario.granted_card)
+		hand.add_card(scenario.granted_card)
 	var popup = ScenarioUI.instantiate()
 	popup.chance_bonus = chance_bonus
 	popup.guide_hand = hand # for tutorial drag hints

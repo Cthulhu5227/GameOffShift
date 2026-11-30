@@ -4,9 +4,9 @@
 
 [resource]
 script = ExtResource("1_scen")
-scenario_text = "TODO: Alone Thursday, part 1 of 4. This fate always fails, whatever card is played."
+scenario_text = "Kevin starts to think nothing is going well in his life. He has no one he loves, no friends, and his back account is starting to look sparse."
 base_chance = 0.3
 forced_result = 2
 default_success = "(never shown: this fate always fails)"
-default_fail = "TODO: fail text for part 1."
+default_fail = "Kevin starts to panic, this will be the second payment he hasn't been able to pay. He opens his closet door and looks down at a gun and hood..."
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"

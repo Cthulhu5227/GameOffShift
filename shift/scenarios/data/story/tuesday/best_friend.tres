@@ -6,7 +6,7 @@
 script = ExtResource("1_scen")
 scenario_text = "Kevin sits down in the cafeteria next to another kid and sparks a conversion.
 
-Help Kevin make a friend."
+Will Kevin make a friend?"
 base_chance = 0.3
 story_flag = &"tuesday_best_friend"
 charisma = 1

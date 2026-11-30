@@ -4,11 +4,13 @@
 
 [resource]
 script = ExtResource("1_scen")
-scenario_text = "Kevin has been considering for a long time whether he should move out "
+scenario_text = "Kevin has been considering for a long time whether he should move out.
+
+Does Kevin move out?"
 base_chance = 0.3
 order = 2
 physical = 1
 charisma = -1
-default_success = "TODO: success text."
-default_fail = "TODO: fail text."
+default_success = "Kevin found a resonably priced basement suite that fits his budget. He is officially moving out!"
+default_fail = "Sadly all the places Kevin has looked at do not fit within his price range."
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"

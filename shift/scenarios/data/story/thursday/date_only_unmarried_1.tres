@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ScenarioData" format=3]
+
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_scen"]
+
+[resource]
+script = ExtResource("1_scen")
+scenario_text = "TODO: Thursday, date yes, friend no, not married fate 1."
+base_chance = 0.3
+required_flags = Dictionary[StringName, bool]({
+&"tuesday_best_friend": false,
+&"tuesday_first_date": true,
+&"wednesday_married": false
+})
+default_success = "TODO: success text."
+default_fail = "TODO: fail text."
+metadata/_custom_type_script = "uid://b153hi2cfv6ba"

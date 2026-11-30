@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ScenarioData" format=3]
+
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_scen"]
+
+[resource]
+script = ExtResource("1_scen")
+scenario_text = "Kevin is thinking about getting married to his girlfriend.
+
+Will Kevin propose?"
+base_chance = 0.3
+story_flag = &"wednesday_married"
+required_flags = Dictionary[StringName, bool]({
+&"tuesday_best_friend": false,
+&"tuesday_first_date": true
+})
+charisma = 2
+order = 1
+chaos = -1
+default_success = "Kevin plans it all out proposes and eventually gets married."
+default_fail = "Kevin thinks about it for a bit but ends up deciding not to as he feels the relationship has started to fizzle. Over the next couple of months they start to drift apart and ultimately decide to end things."
+metadata/_custom_type_script = "uid://b153hi2cfv6ba"

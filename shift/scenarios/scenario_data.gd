@@ -16,6 +16,9 @@ enum ForcedResult { FAIR, ALWAYS_SUCCEED, ALWAYS_FAIL }
 ## until it is, and the hand highlights it with a "drag it here" animation.
 ## Ignored if the card isn't in the player's hand.
 @export var required_card: CardData
+## Story: this card is put into the player's hand when the fate is opened, even if it
+## wasn't picked (e.g. hand them The Devil). Pair with required_card to force it.
+@export var granted_card: CardData
 ## Story: rig this fate so the spin always succeeds or always fails, whatever cards
 ## are played. (To rig only one card on a fate, use a ForceResultEffect in card_outcomes.)
 @export var forced_result: ForcedResult = ForcedResult.FAIR

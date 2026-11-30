@@ -5,11 +5,11 @@
 
 [resource]
 script = ExtResource("1_scen")
-scenario_text = "Placeholder: the fate for the Ending Day after Kevin dies. Write it here.
+scenario_text = "The next thing Kevin knows he's floating above what seems to be his body. His parents and friends are there looking overhim all crying.
 
 [i]Only Death can be played.[/i]"
 base_chance = 0.5
 required_card = ExtResource("2_death")
-default_success = "Placeholder: Ending Day success text."
-default_fail = "Placeholder: Ending Day fail text."
+default_success = "Kevin watches as a doctor pulls something from the wall. Everything around him proceeds to light up and everyone he can see proceeds to fade away."
+default_fail = "Kevin watches as a doctor pulls something from the wall. Everything around him proceeds to light up and everyone he can see proceeds to fade away."
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"
