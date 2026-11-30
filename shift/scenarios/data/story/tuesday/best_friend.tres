@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_scen")
-scenario_text = "Placeholder: a new kid has sat down next to Kevin at lunch. They might just become best friends.
+scenario_text = "Kevin sits down in the cafeteria next to another kid and sparks a conversion.
 
 Help Kevin make a friend."
 base_chance = 0.3
@@ -13,6 +13,6 @@ charisma = 1
 insight = 1
 chaos = 1
 order = -1
-default_success = "Placeholder: by the end of lunch they're laughing like they've known each other for years."
-default_fail = "Placeholder: the conversation fizzles out. The new kid sits somewhere else tomorrow."
+default_success = "By the end of lunch Kevin and his new friend cannot stop laughing. They agree to meet tomorrow at lunch again!"
+default_fail = "The other kid turns looks Kevin up and down and proceeds to ignore him."
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"

@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_scen")
-scenario_text = "TODO: Kevin moves out."
+scenario_text = "Kevin has been considering for a long time whether he should move out "
 base_chance = 0.3
 order = 2
 physical = 1

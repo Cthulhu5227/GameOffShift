@@ -4,13 +4,13 @@
 
 [resource]
 script = ExtResource("1_scen")
-scenario_text = "Placeholder: Kevin is trying out for the school sports team. The coach is watching.
+scenario_text = "Kevin has signed up to try out for the school wrestling team.
 
-Help Kevin make the team."
+Help Kevin make the wrestling team."
 base_chance = 0.3
 physical = 2
 order = 1
 charisma = -1
-default_success = "Placeholder: Kevin's name is on the team list."
-default_fail = "Placeholder: Kevin doesn't make the cut this year."
+default_success = "Kevin is on fire. He successfully pins multiple of his opponents. The coach says Kevin has made the team!"
+default_fail = "Kevin couldn't even gain a point against any of his opponents. Kevin thinks maybe wrestling isn't for him."
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"

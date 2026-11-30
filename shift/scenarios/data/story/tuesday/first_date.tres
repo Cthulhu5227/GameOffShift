@@ -4,14 +4,14 @@
 
 [resource]
 script = ExtResource("1_scen")
-scenario_text = "Placeholder: Kevin has worked up the nerve to ask someone out, and tonight is the date.
+scenario_text = "Kevin has worked up the courage to ask a girl out. She agreed!
 
-Help Kevin's first date go well."
+Help Kevin on hist first date!"
 base_chance = 0.3
 story_flag = &"tuesday_first_date"
 charisma = 2
 insight = 1
 physical = -1
-default_success = "Placeholder: the date goes great. They agree to see each other again."
-default_fail = "Placeholder: the date is a disaster. There won't be a second one."
+default_success = "Her and Kevin have a great time talking and laughing. She's agreed to see Kevin again!"
+default_fail = "The date is a disaster... Kevin doesn't talk to her again."
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"

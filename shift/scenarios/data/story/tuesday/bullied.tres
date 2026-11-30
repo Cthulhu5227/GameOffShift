@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_scen")
-scenario_text = "Placeholder: some older kids have been picking on Kevin at school. They're waiting by his locker again.
+scenario_text = "Kevin has been having trouble with some other kids at school. Kevin is on his way to his locker when he sees the bullies waiting there for him.
 
 Help Kevin deal with the bullies."
 base_chance = 0.3
@@ -12,6 +12,6 @@ charisma = 1
 physical = 1
 order = 1
 chaos = -1
-default_success = "Placeholder: Kevin stands his ground and the bullies leave him alone."
-default_fail = "Placeholder: Kevin's having another rough day at school."
+default_success = "Kevin walks up to the biggest of the three bullies and socks them clean in the face. The other bullies run in shock. Kevin never had another issue with a bully at school."
+default_fail = "Kevin walks up to the bully and attempts to punch one of them. Kevin misses and proceeds to get beaten up himself."
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"
