@@ -14,6 +14,7 @@ const CARD_SCENE = preload("res://cards/card_view.tscn")
 @export var bottom_margin = 12.0
 @export var hover_lift = 50.0
 @export var hover_scale = 1.15
+@export var card_scale = 1.0 ## shrinks every card in this hand (e.g. the played pile)
 
 func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE #let clicks through to the map
@@ -26,6 +27,7 @@ func add_card(data: CardData) -> CardView:
 	view.setup(data)
 	view.hover_lift = hover_lift
 	view.hover_scale = hover_scale
+	view.scale = Vector2.ONE * card_scale
 	view.played.connect(_on_card_played)
 	add_child(view)
 	view.position = Vector2(size.x +40, size.y -view.size.y)##from the right
@@ -53,7 +55,9 @@ func _layout() -> void:
 	for i in n:
 		var view = cards[i]
 		var offset =i - (n -1)/ 2.0
+		# Cards scale around their centre, so push them down to keep their bottoms on the edge.
+		var shrink = view.size.y * (1.0 - card_scale) / 2.0
 		var pos = Vector2(
 			size.x / 2.0 + offset * spacing -view.size.x / 2.0,
-			size.y - view.size.y-bottom_margin + offset * offset * arc_drop)
+			size.y - view.size.y-bottom_margin + shrink + offset * offset * arc_drop)
 		view.move_home(pos, deg_to_rad(offset* fan_degrees))

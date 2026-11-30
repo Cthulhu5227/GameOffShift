@@ -6,7 +6,6 @@ const MULTIPLIERS := {-2: 0.25, -1: 0.5, 0: 1.0, 1: 1.5, 2: 2.0}
 enum ForcedResult { FAIR, ALWAYS_SUCCEED, ALWAYS_FAIL }
 
 @export_group("Basic Info")
-@export_file("*.png", "*.jpg") var scenario_img: String
 @export_multiline var scenario_text: String
 @export_range(0.0, 1.0) var base_chance: float = 0.25
 ## The goal is to harm someone (e.g. "Keep him in bed so everyone fails!").

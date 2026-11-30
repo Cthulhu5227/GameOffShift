@@ -137,7 +137,9 @@ func _draw() -> void:
 	var fs := 18
 	for i in mini(labels.size(), FateMath.SIDES):
 		var s := font.get_string_size(labels[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
-		var pos := _px(FateMath.corner(i) * 1.2) + Vector2(-s.x / 2.0, s.y / 4.0)
+		# Anchor each label by its inner edge so the side ones grow away from the rim.
+		var c := FateMath.corner(i)
+		var pos := _px(c * 1.15) + Vector2(-s.x / 2.0 * (1.0 - c.x), s.y / 4.0)
 		draw_string(font, pos, labels[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, LABEL_COLOUR)
 	# 5. Ball
 	if ball_visible:

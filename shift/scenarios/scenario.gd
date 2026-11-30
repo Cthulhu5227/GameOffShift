@@ -11,7 +11,6 @@ const BURN_STAGGER := 0.15 # gap between each card starting to burn
 
 @onready var dim: ColorRect = %Dim
 @onready var panel: PanelContainer = %Panel
-@onready var image: TextureRect = %Image
 @onready var text: RichTextLabel = %Text
 @onready var chance: Label = %Chance
 @onready var played: RichTextLabel = %Played
@@ -68,8 +67,6 @@ func _refresh():
 	match data.forced_result:
 		ScenarioData.ForcedResult.ALWAYS_SUCCEED: forced_success = true
 		ScenarioData.ForcedResult.ALWAYS_FAIL: forced_success = false
-	image.texture = load(data.scenario_img) if data.scenario_img != "" else null
-	image.visible = image.texture != null
 	text.text = data.scenario_text.strip_edges()
 	outcome.text = ""
 	if data.required_card:
