@@ -5,9 +5,6 @@ extends Node3D
 @export var item_names: PackedStringArray = ["shop", "shop_stairwell", "SkyScraper", "small_building_roof"]
 @export var marker_scale := 4.0
 @export var height_above_roof := 2.0
-## Only pick buildings within this many metres of where the camera is looking, so new
-## markers land on screen. If none are free in range, the nearest free building is used.
-@export var spawn_radius := 30.0
 
 var _taken := {}
 var _item_ids := {}
@@ -56,22 +53,12 @@ func _process(_delta: float) -> void:
 func _pick_free_cell():
 	if grid == null:
 		return null
-	var director := get_node_or_null(^"/root/EldritchDirector")
-	var focus: Vector3 = director.focus if director else Vector3.ZERO
-	var in_range: Array[Vector3i] = []
-	var nearest = null
-	var nearest_dist := INF
+	var free: Array[Vector3i] = []
 	for cell in grid.get_used_cells():
 		if not _item_ids.has(grid.get_cell_item(cell)) or _taken.has(cell):
 			continue
-		var p := grid.to_global(grid.map_to_local(cell))
-		var dist := Vector2(p.x - focus.x, p.z - focus.z).length()
-		if dist <= spawn_radius:
-			in_range.append(cell)
-		if dist < nearest_dist:
-			nearest_dist = dist
-			nearest = cell
-	return in_range.pick_random() if not in_range.is_empty() else nearest
+		free.append(cell)
+	return free.pick_random() if not free.is_empty() else null
 
 
 #World-space point on top of the mesh in this cell.

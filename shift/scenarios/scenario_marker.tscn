@@ -2,8 +2,27 @@
 
 [ext_resource type="PackedScene" uid="uid://bxjwbea04u3m4" path="res://assets/models/Indicator.glb" id="1_bxere"]
 [ext_resource type="Script" uid="uid://cmty44i35hk7m" path="res://scenarios/scenario_marker.gd" id="1_pkmn3"]
+[ext_resource type="Shader" path="res://scenarios/beacon.gdshader" id="3_beacon"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mo5ln"]
+
+[sub_resource type="ShaderMaterial" id="Mat_beacon"]
+render_priority = 1
+shader = ExtResource("3_beacon")
+shader_parameter/color = Color(1, 0.82, 0.4, 1)
+shader_parameter/height = 20.0
+shader_parameter/strength = 0.75
+shader_parameter/pulse_speed = 1.5
+
+[sub_resource type="CylinderMesh" id="Mesh_beacon"]
+material = SubResource("Mat_beacon")
+top_radius = 0.22
+bottom_radius = 0.1
+height = 20.0
+radial_segments = 16
+rings = 1
+cap_top = false
+cap_bottom = false
 
 [node name="ScenarioMarker" type="Area3D" unique_id=809594718]
 script = ExtResource("1_pkmn3")
@@ -13,3 +32,15 @@ shape = SubResource("BoxShape3D_mo5ln")
 
 [node name="Indicator" parent="." unique_id=12666764 instance=ExtResource("1_bxere")]
 transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+light_color = Color(1, 0.82, 0.4, 1)
+light_energy = 6.0
+omni_range = 6.0
+omni_attenuation = 1.2
+
+[node name="Beacon" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.5, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_beacon")
