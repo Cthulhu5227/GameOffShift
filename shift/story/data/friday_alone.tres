@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ShiftData" format=3]
+
+[ext_resource type="Script" path="res://story/shift_data.gd" id="1_shift"]
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="2_scen"]
+[ext_resource type="Resource" path="res://scenarios/data/story/friday_alone/alone_friday_1.tres" id="3_a1"]
+[ext_resource type="Resource" path="res://scenarios/data/story/friday_alone/alone_friday_2.tres" id="4_a2"]
+[ext_resource type="Resource" path="res://scenarios/data/story/friday_alone/alone_friday_3.tres" id="5_a3"]
+[ext_resource type="Resource" path="res://scenarios/data/story/friday_alone/alone_friday_4.tres" id="6_a4"]
+
+[resource]
+script = ExtResource("1_shift")
+display_name = "Friday"
+intro_text = "TODO: Alone Friday memo."
+scenarios = Array[ExtResource("2_scen")]([ExtResource("3_a1"), ExtResource("4_a2"), ExtResource("5_a3"), ExtResource("6_a4")])
+max_fates_on_map = 1
+hand_size = 3
+draw_per_fate = 0
+quota = 0

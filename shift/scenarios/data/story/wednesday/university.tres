@@ -4,11 +4,13 @@
 
 [resource]
 script = ExtResource("1_scen")
-scenario_text = "TODO: Kevin gets into university."
+scenario_text = "Kevin has applied to multiple universities.
+
+Will Kevin go to university?"
 base_chance = 0.3
 insight = 2
 order = 1
 chaos = -1
-default_success = "TODO: success text."
-default_fail = "TODO: fail text."
+default_success = "Kevin's hardwork and straight A's has gotten him accepted to a good school!"
+default_fail = "Kevin decides that university may not be for him and looks at pursuing other options!"
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"

@@ -4,17 +4,19 @@
 
 [resource]
 script = ExtResource("1_scen")
-scenario_text = "TODO: Alone path second chance. Kevin tries again to make a new friend."
+scenario_text = "Kevin and his buddy go out for a few beers and chat
+
+How does their conversation go?"
 base_chance = 0.3
-story_flag = &"wednesday_new_friend"
 required_flags = Dictionary[StringName, bool]({
 &"tuesday_best_friend": false,
-&"tuesday_first_date": false
+&"tuesday_first_date": true,
+&"wednesday_married": false
 })
 charisma = 1
 insight = 1
 chaos = 1
 order = -1
-default_success = "TODO: success text."
-default_fail = "TODO: fail text."
+default_success = "They talk about old times together and how school and work are going."
+default_fail = "Kevin's buddy starts to talk about how his parents aren't doing very well."
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"

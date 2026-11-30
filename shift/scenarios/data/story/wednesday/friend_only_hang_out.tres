@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ScenarioData" format=3]
+
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_scen"]
+
+[resource]
+script = ExtResource("1_scen")
+scenario_text = "Kevin and his buddy go out for a few beers and chat
+
+How does their conversation go?"
+base_chance = 0.3
+required_flags = Dictionary[StringName, bool]({
+&"tuesday_best_friend": true,
+&"tuesday_first_date": false
+})
+charisma = 1
+chaos = 2
+order = -1
+default_success = "They talk about old times together and how school and work are going."
+default_fail = "Kevin's buddy starts to talk about how his parents aren't doing very well."
+metadata/_custom_type_script = "uid://b153hi2cfv6ba"

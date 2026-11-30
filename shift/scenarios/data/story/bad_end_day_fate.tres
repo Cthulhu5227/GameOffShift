@@ -4,12 +4,8 @@
 
 [resource]
 script = ExtResource("1_scen")
-scenario_text = "TODO: Wednesday fate for when the best friend worked out but the first date did NOT."
-base_chance = 0.3
-required_flags = Dictionary[StringName, bool]({
-&"tuesday_best_friend": true,
-&"tuesday_first_date": false
-})
+scenario_text = "TODO: the fate for the end day after the Alone Friday. Write it here."
+base_chance = 0.5
 default_success = "TODO: success text."
 default_fail = "TODO: fail text."
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"

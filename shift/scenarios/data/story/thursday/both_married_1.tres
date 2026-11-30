@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ScenarioData" format=3]
+
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_scen"]
+
+[resource]
+script = ExtResource("1_scen")
+scenario_text = "Kevin and his wife get into an argument about where they are living. Kevin's wife thinks it just fine, but Kevin wants to move into the city...
+
+How does their argument end?"
+base_chance = 0.3
+required_flags = Dictionary[StringName, bool]({
+&"tuesday_best_friend": true,
+&"tuesday_first_date": true,
+&"wednesday_married": true
+})
+default_success = "Kevin thinks about what his wife said for a while and decides it's best if they stay where they are for now."
+default_fail = "Kevin and his wife never quite come to an agreement on what's best. They both stay on edge about this for a while..."
+metadata/_custom_type_script = "uid://b153hi2cfv6ba"

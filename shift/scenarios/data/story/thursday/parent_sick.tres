@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ScenarioData" format=3]
+
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_scen"]
+
+[resource]
+script = ExtResource("1_scen")
+scenario_text = "Kevin gets a call that his mother has fallen and ended up in the hospital. Kevin rushes over there.
+
+How is Kevin's mom doing?"
+base_chance = 0.3
+story_flag = &"thursday_parent_sick"
+insight = 2
+charisma = 1
+chaos = -1
+default_success = "It was just a little tumble. She will be released soon, although she will need a bit more support going forward. Kevin is incredibly grateful it wasn't anything too bad."
+default_fail = "Kevin's mom unfortunately had a heart attack and doctors are saying she will not recover. Kevin is heart broken."
+metadata/_custom_type_script = "uid://b153hi2cfv6ba"

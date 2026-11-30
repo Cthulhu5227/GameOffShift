@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ScenarioData" format=3]
+
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_scen"]
+
+[resource]
+script = ExtResource("1_scen")
+scenario_text = "Kevin and his wife talk about starting a family and having kids.
+
+Does Kevin and his wife have kids?"
+base_chance = 0.3
+story_flag = &"thursday_children"
+required_flags = Dictionary[StringName, bool]({
+&"wednesday_married": true
+})
+default_success = "They decide that that would be the perfect thing to fill what is still missing in their lives."
+default_fail = "Kevin and his wife think that kids would not fit their lifestyles and decide it would be best with just the two of them."
+metadata/_custom_type_script = "uid://b153hi2cfv6ba"

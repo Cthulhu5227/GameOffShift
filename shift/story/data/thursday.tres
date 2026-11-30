@@ -2,18 +2,29 @@
 
 [ext_resource type="Script" path="res://story/shift_data.gd" id="1_shift"]
 [ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="2_scen"]
-[ext_resource type="Script" uid="uid://cmf86vjcjdi4m" path="res://cards/card_data.gd" id="3_card"]
-[ext_resource type="Resource" path="res://scenarios/data/stuck_cat.tres" id="4_cat"]
-[ext_resource type="Resource" path="res://scenarios/data/lost_wallet.tres" id="5_wallet"]
-
-
+[ext_resource type="Resource" path="res://scenarios/data/story/thursday/both_married_1.tres" id="3_both_married_1"]
+[ext_resource type="Resource" path="res://scenarios/data/story/thursday/both_married_2.tres" id="4_both_married_2"]
+[ext_resource type="Resource" path="res://scenarios/data/story/thursday/both_unmarried_1.tres" id="5_both_unmarried_1"]
+[ext_resource type="Resource" path="res://scenarios/data/story/thursday/both_unmarried_2.tres" id="6_both_unmarried_2"]
+[ext_resource type="Resource" path="res://scenarios/data/story/thursday/date_only_married_1.tres" id="7_date_only_married_1"]
+[ext_resource type="Resource" path="res://scenarios/data/story/thursday/date_only_married_2.tres" id="8_date_only_married_2"]
+[ext_resource type="Resource" path="res://scenarios/data/story/thursday/date_only_unmarried_1.tres" id="9_date_only_unmarried_1"]
+[ext_resource type="Resource" path="res://scenarios/data/story/thursday/date_only_unmarried_2.tres" id="10_date_only_unmarried_2"]
+[ext_resource type="Resource" path="res://scenarios/data/story/thursday/friend_only_1.tres" id="11_friend_only_1"]
+[ext_resource type="Resource" path="res://scenarios/data/story/thursday/friend_only_2.tres" id="12_friend_only_2"]
+[ext_resource type="Resource" path="res://scenarios/data/story/thursday/alone_1.tres" id="13_alone_1"]
+[ext_resource type="Resource" path="res://scenarios/data/story/thursday/alone_2.tres" id="14_alone_2"]
+[ext_resource type="Resource" path="res://scenarios/data/story/thursday/parent_sick.tres" id="15_parent_sick"]
+[ext_resource type="Resource" path="res://scenarios/data/story/thursday/lottery_ticket.tres" id="16_lottery"]
+[ext_resource type="Resource" path="res://scenarios/data/story/thursday/old_friend.tres" id="17_old_friend"]
+[ext_resource type="Resource" path="res://scenarios/data/story/thursday/have_children.tres" id="18_have_children"]
 
 [resource]
 script = ExtResource("1_shift")
 display_name = "Thursday"
-intro_text = "Welcome to your first shift as a fate crisis worker!"
-scenarios = Array[ExtResource("2_scen")]([ExtResource("4_cat"), ExtResource("5_wallet")])
+intro_text = "TODO: Thursday memo."
+scenarios = Array[ExtResource("2_scen")]([ExtResource("3_both_married_1"), ExtResource("4_both_married_2"), ExtResource("5_both_unmarried_1"), ExtResource("6_both_unmarried_2"), ExtResource("7_date_only_married_1"), ExtResource("8_date_only_married_2"), ExtResource("9_date_only_unmarried_1"), ExtResource("10_date_only_unmarried_2"), ExtResource("11_friend_only_1"), ExtResource("12_friend_only_2"), ExtResource("13_alone_1"), ExtResource("14_alone_2"), ExtResource("15_parent_sick"), ExtResource("16_lottery"), ExtResource("17_old_friend"), ExtResource("18_have_children")])
 max_fates_on_map = 1
-hand_size = 4
+hand_size = 7
 draw_per_fate = 0
 quota = 1
