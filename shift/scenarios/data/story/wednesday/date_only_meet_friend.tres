@@ -8,6 +8,7 @@ scenario_text = "Kevin and his buddy go out for a few beers and chat
 
 How does their conversation go?"
 base_chance = 0.3
+story_flag = &"wednesday_meet_friend"
 required_flags = Dictionary[StringName, bool]({
 &"tuesday_best_friend": false,
 &"tuesday_first_date": true

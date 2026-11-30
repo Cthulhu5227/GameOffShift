@@ -126,40 +126,78 @@ flowchart TD
         H6_S2 --> H6_S3["Running Into an Old Friend"]:::todo
     end
 
-    H1_S3 --> FRI
-    H2_S3 --> FRI
-    H3_S3 --> FRI
-    H4_S3 --> FRI
-    H5_S3 --> FRI
+    H1_S3 --> FRIQ
+    H2_S3 --> FRIQ
+    H3_S3 --> FRIQ
+    H4_S3 --> FRIQ
+    H5_S3 --> FRIQ
     H6_S3 --> RETRYQ2{"Thursday's Go On a Date AND<br/>Meet a Friend both failed?"}
-    RETRYQ2 -->|"no (either worked)"| FRI
+    RETRYQ2 -->|"no (either worked)"| FRIQ
     RETRYQ2 -->|"yes"| FA1
 
-    subgraph FRI_ALONE["Alone Friday (4 fates, all forced FAIL, pick 3 cards, quota 0)"]
-        FA1["Part 1"]:::todo --> FA2["Part 2"]:::todo
-        FA2 --> FA3["Part 3"]:::todo
-        FA3 --> FA4["Part 4<br/>Death is handed over and must be played"]:::todo
+    FRIQ{"Friday: who does Kevin have?<br/>wife = married Wed or Thu<br/>friend = Best Friend or any Meet a Friend<br/>kids = Have Children worked"}
+
+    FRIQ -->|"friend, no wife"| FF1
+    FRIQ -->|"wife only"| FW1
+    FRIQ -->|"wife + kids, no friend"| FK1
+    FRIQ -->|"wife + friend, no kids"| FB1
+    FRIQ -->|"wife + friend + kids"| FE1
+    FRIQ -->|"no wife, no friend"| FA1
+
+    subgraph FRI_FRIEND["Friday: just his friend (4 fates, pick 3 cards)"]
+        FF1["Part 1"]:::todo --> FF2["Part 2"]:::todo
+        FF2 --> FF3["Part 3"]:::todo
+        FF3 --> FF4["Part 4<br/>Death handed over · always FAIL"]:::todo
     end
 
+    subgraph FRI_WIFE["Friday: just his wife (4 fates, pick 3 cards)"]
+        FW1["Part 1"]:::todo --> FW2["Part 2"]:::todo
+        FW2 --> FW3["Part 3"]:::todo
+        FW3 --> FW4["Part 4<br/>Death handed over · always FAIL"]:::todo
+    end
+
+    subgraph FRI_KIDS["Friday: his wife and kids (4 fates, pick 3 cards)"]
+        FK1["Part 1"]:::todo --> FK2["Part 2"]:::todo
+        FK2 --> FK3["Part 3"]:::todo
+        FK3 --> FK4["Part 4<br/>The High Priestess handed over · always SUCCEED"]:::todo
+    end
+
+    subgraph FRI_BOTH["Friday: his wife and best friend (4 fates, pick 3 cards)"]
+        FB1["Part 1"]:::todo --> FB2["Part 2"]:::todo
+        FB2 --> FB3["Part 3"]:::todo
+        FB3 --> FB4["Part 4<br/>The High Priestess handed over · always SUCCEED"]:::todo
+    end
+
+    subgraph FRI_ALL["Friday: friends, wife and kids (4 fates, pick 3 cards)"]
+        FE1["Part 1"]:::todo --> FE2["Part 2"]:::todo
+        FE2 --> FE3["Part 3"]:::todo
+        FE3 --> FE4["Part 4<br/>The World handed over · always SUCCEED"]:::todo
+    end
+
+    subgraph FRI_ALONE["Alone Friday (4 fates, all forced FAIL, pick 3 cards)"]
+        FA1["Part 1"]:::todo --> FA2["Part 2"]:::todo
+        FA2 --> FA3["Part 3"]:::todo
+        FA3 --> FA4["Part 4<br/>Death handed over · always FAIL"]:::todo
+    end
+
+    FF4 --> BAD3(["Bad Ending"]):::ending
+    FW4 --> BAD3
+    FK4 --> GOOD(["Good Ending"]):::ending
+    FB4 --> GOOD
+    FE4 --> DIV(["Divine Ending"]):::ending
     FA4 --> BADDAY["<b>Ending Day</b> (glitched intro)<br/>1 fate · 3 random cards"]:::todo
     BADDAY --> BAD2(["Bad Ending"]):::ending
     BAD2 --> MENU4([Main Menu])
-
-    FRI["<b>Friday</b> (placeholder)<br/>Stuck Cat · Lost Wallet"]:::todo
-    FRI --> SAT["<b>Saturday</b> (placeholder)<br/>Stuck Cat · Lost Wallet"]:::todo
-    SAT --> SUN["<b>Sunday</b> (placeholder)<br/>Stuck Cat · Lost Wallet"]:::todo
-    SUN --> MENU2([Main Menu<br/>no ending shown])
-
-    DIV(["Divine Ending<br/>(not reachable yet)"]):::unused
-    GOOD(["Good Ending<br/>(not reachable yet)"]):::unused
+    BAD3 --> MENU5([Main Menu])
+    GOOD --> MENU6([Main Menu])
+    DIV --> MENU7([Main Menu])
 
     classDef done fill:#d8f0dc,stroke:#2e7d32,color:#111
     classDef todo fill:#fff1c7,stroke:#c99700,stroke-dasharray:5 3,color:#111
     classDef ending fill:#e8def8,stroke:#5e35b1,color:#111
-    classDef unused fill:#eeeeee,stroke:#888,stroke-dasharray:5 5,color:#555
 ```
 
-Green boxes are written, amber dashed boxes still need writing, and grey dashed endings exist but no path reaches them yet.
+Green boxes are written, amber dashed boxes still need writing, and purple boxes are endings. Every ending is now reachable, and the story ends on Friday (Saturday and Sunday are no longer played).
 
 ## Where things stand
 
@@ -168,30 +206,43 @@ Green boxes are written, amber dashed boxes still need writing, and grey dashed 
 - **Tuesday:** all five fates, including The Fool death on Mountain Biking and the Ending Day fate (Death only) that follows it.
 - **Wednesday:** every fate except the Alone path's Go On a Date retry (`wednesday/alone_go_on_date.tres`).
 - **Alone Thursday:** all four parts, ending with The Devil.
-- **Thursday:** the fates copied from Wednesday: Get Married, Hang Out With Your Friend, Meet a Friend, Go On a Date, and both Alone path retries (Go On a Date uses the friend-only date text).
+- **Thursday:** the fates copied from Wednesday (Get Married, Hang Out With Your Friend, Meet a Friend, Go On a Date, and both Alone path retries) and Have Children.
 
 ### Still to write
 - **Wednesday:** the Alone path's Go On a Date retry (`wednesday/alone_go_on_date.tres`).
 - **Thursday:**
-  - `both_married_1` and `date_only_married_1`: a new fate for each married path.
+  - `both_married_1` and `date_only_married_1`: a new fate for each married path. `both_married_1` currently holds a copy of the kids text.
   - Parent Gets Sick, Lottery Ticket and Running Into an Old Friend.
   - The Thursday memo (`intro_text` in `thursday.tres`).
 - **Alone Thursday:** its memo (`intro_text` in `thursday_alone.tres`).
 - **Evil end day:** its single fate (`evil_end_day_fate.tres`).
+- **Friday:** all five ending streams (`scenarios/data/story/friday/`, 4 fates each, plus a memo in each `story/data/friday_*.tres`).
 - **Alone Friday:** all four parts, its memo, and the Bad end day fate (`bad_end_day_fate.tres`).
-- **Friday to Sunday:** placeholders with Stuck Cat and Lost Wallet and the copied "first shift" memo.
 - **Memos:** Tuesday and Wednesday still use the placeholder "Welcome to your first shift..." text.
 
 ### How the paths work
 - **Tuesday:** The Fool on Mountain Biking forces a fail and Kevin dies. Tuesday stops there, then the glitched Ending Day, the Bad Ending and the main menu follow. Any other card on Mountain Biking is a normal fate. Tuesday's hand is 4 cards for 5 fates, so one fate always goes without a card.
 - **Wednesday:** Tuesday's First Date (`tuesday_first_date`) and Best Friend (`tuesday_best_friend`) flags pick Wednesday's two path fates. A fate that never happened counts as failed. Every path then gets Gets into University, Moves Out and Trip Abroad. These are the same three files on every path; the diagram draws them four times only to show each path in full.
 - **Thursday:** follows Wednesday's case, plus whether Get Married worked (`wednesday_married`), giving six paths. Every path gets its two path fates, then Parent Gets Sick and Lottery Ticket. The last fate is Have Children if Kevin is married, and Running Into an Old Friend if not.
+- **Friday:** the last day. Which stream plays depends on three combined flags, worked out from everything before:
+  - `has_wife`: Get Married worked on Wednesday (`wednesday_married`) or Thursday (`thursday_married`).
+  - `has_friend`: Tuesday's Best Friend worked, or any Meet a Friend fate on Wednesday or Thursday did, including the Alone retries. Running Into an Old Friend doesn't count.
+  - `has_kids`: Have Children worked (`thursday_children`).
+  - Each stream has 4 fates and a 3-card pick. Parts 1 to 3 roll normally. Part 4 hands over the stream's card, which is the only card that can be played, and its result is fixed. The story then goes straight to the ending.
+
+  | Kevin has | Final card | Part 4 | Ending |
+  |---|---|---|---|
+  | Friend, no wife | Death | Always fails | Bad |
+  | Wife only | Death | Always fails | Bad |
+  | Wife and kids, no friend | The High Priestess | Always succeeds | Good |
+  | Wife and friend, no kids | The High Priestess | Always succeeds | Good |
+  | Wife, friend and kids | The World | Always succeeds | Divine |
+  | No wife, no friend | Death (Alone Friday, all 4 parts fail) | Always fails | Bad end day, then Bad |
 - **The Alone path's second chances:**
   - With no date and no friend from Tuesday, Wednesday's path fates are Go On a Date and Meet a Friend.
   - If both fail, the Alone Thursday replaces the rest of the week, then the Evil end day and the Evil Ending.
   - If either works, Thursday's Alone path retries them once more (`thursday_new_date`, `thursday_new_friend`).
-  - If both of those fail, the Alone Friday replaces Friday to Sunday, then the Bad end day and the Bad Ending.
-- **Endings:** Divine and Good can't be reached yet, and Sunday returns to the main menu without showing an ending.
+  - If both of those fail, the Alone Friday plays, then the Bad end day and the Bad Ending.
 - **Karma:** tracked from Tuesday on, but nothing branches on it yet. Monday has karma turned off.
 
 ## How paths are built
@@ -207,17 +258,19 @@ Green boxes are written, amber dashed boxes still need writing, and grey dashed 
 | Cut a day short from a specific card on a fate | `StoryDetourEffect` in that fate's Card Outcome for the card, with the beats to play instead | The fate's `.tres`, under Outcomes |
 | Rig a whole fate to always succeed or fail, whatever card is played | Set **Forced Result** on the fate to Always Succeed or Always Fail | The fate's `.tres`, under Basic Info |
 | Rig a card on a fate to always succeed or fail | `ForceResultEffect` in that fate's Card Outcome | The fate's `.tres`, under Outcomes |
+| Branch on a summary of several fates | Use a combined flag (`has_wife`, `has_friend`, `has_kids`) as a StoryBranch `flag` or in Required Flags. Edit which fates feed each one in `COMBINED_FLAGS` | `core/game_state.gd` |
 | Force the player to play a specific card, even one they didn't pick | Set **Granted Card** (puts it in the hand when the fate opens) and **Required Card** (only it can be played) to that card | The fate's `.tres`, under Basic Info |
 
 ## Files
 
 - Week order: `story/data/the_week.tres`
-- Days: `story/data/monday.tres` … `sunday.tres`, plus `ending_day.tres`
+- Days: `story/data/monday.tres` … `thursday.tres`, plus `ending_day.tres`. Friday is one of the `story/data/friday_*.tres` streams (`friday.tres`, `saturday.tres` and `sunday.tres` are no longer used)
 - Tuesday's fates: `scenarios/data/story/tuesday/`
 - Wednesday's fates (including the Alone second chances): `scenarios/data/story/wednesday/`
 - Thursday's fates: `scenarios/data/story/thursday/`
 - Alone Thursday: `story/data/thursday_alone.tres`, fates in `scenarios/data/story/thursday_alone/`
 - Evil end day: `story/data/evil_end_day.tres`, fate in `scenarios/data/story/evil_end_day_fate.tres`
+- Friday ending streams: `story/data/friday_friend_only.tres`, `friday_wife_only.tres`, `friday_wife_kids.tres`, `friday_wife_friend.tres`, `friday_everyone.tres`, fates in `scenarios/data/story/friday/`
 - Alone Friday: `story/data/friday_alone.tres`, fates in `scenarios/data/story/friday_alone/`
 - Bad end day (after Alone Friday): `story/data/bad_end_day.tres`, fate in `scenarios/data/story/bad_end_day_fate.tres`
 - The branches after Wednesday: inside `story/data/the_week.tres` (open it in the Inspector and expand `beats`)

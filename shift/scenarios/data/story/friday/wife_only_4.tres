@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ScenarioData" format=3]
+
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_scen"]
+[ext_resource type="Resource" path="res://cards/data/death.tres" id="2_card"]
+
+[resource]
+script = ExtResource("1_scen")
+scenario_text = "TODO: Friday, just his wife, part 4 of 4. Death is handed over and must be played."
+base_chance = 0.3
+required_card = ExtResource("2_card")
+granted_card = ExtResource("2_card")
+forced_result = 2
+default_success = "(never shown: this fate always fails)"
+default_fail = "TODO: fail text."
+metadata/_custom_type_script = "uid://b153hi2cfv6ba"

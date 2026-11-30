@@ -38,8 +38,19 @@ var story_detour: Array[Resource] = []
 ## Cleared at the start of each week.
 var story_flags: Dictionary[StringName, bool] = {}
 
+## Flags that sum up several fates: true if ANY of the listed fates succeeded.
+## Use them anywhere a flag goes (StoryBranch.flag, ScenarioData.required_flags).
+const COMBINED_FLAGS := {
+	&"has_wife": [&"wednesday_married", &"thursday_married"],
+	&"has_friend": [&"tuesday_best_friend", &"wednesday_meet_friend", &"wednesday_new_friend",
+			&"thursday_meet_friend", &"thursday_new_friend"],
+	&"has_kids": [&"thursday_children"],
+}
+
 ## Whether the fate with this story flag succeeded this week (false if it failed or never happened).
 func flag_succeeded(flag: StringName) -> bool:
+	if COMBINED_FLAGS.has(flag):
+		return COMBINED_FLAGS[flag].any(func(f): return story_flags.get(f, false))
 	return story_flags.get(flag, false)
 
 ## Set per shift by the story director from ShiftData.affects_story.

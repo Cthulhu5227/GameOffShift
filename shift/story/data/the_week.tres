@@ -6,27 +6,61 @@
 [ext_resource type="Resource" path="res://story/data/tuesday.tres" id="4_tue"]
 [ext_resource type="Resource" path="res://story/data/wednesday.tres" id="5_wed"]
 [ext_resource type="Resource" path="res://story/data/thursday.tres" id="6_thur"]
-[ext_resource type="Resource" path="res://story/data/friday.tres" id="7_fri"]
 [ext_resource type="PackedScene" path="res://story/cutscenes/dm_cutscene.tscn" id="8_walk"]
-[ext_resource type="Resource" path="res://story/data/saturday.tres" id="9_sat"]
-[ext_resource type="Resource" path="res://story/data/sunday.tres" id="10_sun"]
 [ext_resource type="Resource" path="res://story/data/thursday_alone.tres" id="11_thur_alone"]
 [ext_resource type="Resource" path="res://story/data/evil_end_day.tres" id="12_evil_day"]
 [ext_resource type="PackedScene" path="res://story/endings/evil_ending.tscn" id="13_evil"]
 [ext_resource type="Resource" path="res://story/data/friday_alone.tres" id="14_fri_alone"]
 [ext_resource type="Resource" path="res://story/data/bad_end_day.tres" id="15_bad_day"]
 [ext_resource type="PackedScene" path="res://story/endings/bad_ending.tscn" id="16_bad"]
+[ext_resource type="PackedScene" path="res://story/endings/good_ending.tscn" id="17_good"]
+[ext_resource type="PackedScene" path="res://story/endings/divine_ending.tscn" id="18_divine"]
+[ext_resource type="Resource" path="res://story/data/friday_friend_only.tres" id="19_fri_friend"]
+[ext_resource type="Resource" path="res://story/data/friday_wife_only.tres" id="20_fri_wife"]
+[ext_resource type="Resource" path="res://story/data/friday_wife_kids.tres" id="21_fri_wife_kids"]
+[ext_resource type="Resource" path="res://story/data/friday_wife_friend.tres" id="22_fri_wife_friend"]
+[ext_resource type="Resource" path="res://story/data/friday_everyone.tres" id="23_fri_everyone"]
+
+[sub_resource type="Resource" id="Branch_fri_wife_kids_friend"]
+script = ExtResource("2_branch")
+flag = &"has_friend"
+light_beats = Array[Resource]([ExtResource("23_fri_everyone"), ExtResource("18_divine")])
+dark_beats = Array[Resource]([ExtResource("21_fri_wife_kids"), ExtResource("17_good")])
+
+[sub_resource type="Resource" id="Branch_fri_wife_friend"]
+script = ExtResource("2_branch")
+flag = &"has_friend"
+light_beats = Array[Resource]([ExtResource("22_fri_wife_friend"), ExtResource("17_good")])
+dark_beats = Array[Resource]([ExtResource("20_fri_wife"), ExtResource("16_bad")])
+
+[sub_resource type="Resource" id="Branch_fri_kids"]
+script = ExtResource("2_branch")
+flag = &"has_kids"
+light_beats = Array[Resource]([SubResource("Branch_fri_wife_kids_friend")])
+dark_beats = Array[Resource]([SubResource("Branch_fri_wife_friend")])
+
+[sub_resource type="Resource" id="Branch_fri_no_wife"]
+script = ExtResource("2_branch")
+flag = &"has_friend"
+light_beats = Array[Resource]([ExtResource("19_fri_friend"), ExtResource("16_bad")])
+dark_beats = Array[Resource]([ExtResource("14_fri_alone"), ExtResource("15_bad_day"), ExtResource("16_bad")])
+
+[sub_resource type="Resource" id="Branch_friday"]
+script = ExtResource("2_branch")
+flag = &"has_wife"
+light_beats = Array[Resource]([SubResource("Branch_fri_kids")])
+dark_beats = Array[Resource]([SubResource("Branch_fri_no_wife")])
 
 [sub_resource type="Resource" id="Branch_thu_new_date"]
 script = ExtResource("2_branch")
 flag = &"thursday_new_date"
-light_beats = Array[Resource]([ExtResource("7_fri"), ExtResource("9_sat"), ExtResource("10_sun")])
+light_beats = Array[Resource]([SubResource("Branch_friday")])
 dark_beats = Array[Resource]([ExtResource("14_fri_alone"), ExtResource("15_bad_day"), ExtResource("16_bad")])
 
 [sub_resource type="Resource" id="Branch_thu_new_friend"]
 script = ExtResource("2_branch")
 flag = &"thursday_new_friend"
-light_beats = Array[Resource]([ExtResource("7_fri"), ExtResource("9_sat"), ExtResource("10_sun")])
+light_beats = Array[Resource]([SubResource("Branch_friday")])
 dark_beats = Array[Resource]([SubResource("Branch_thu_new_date")])
 
 [sub_resource type="Resource" id="Branch_new_date"]
@@ -44,13 +78,13 @@ dark_beats = Array[Resource]([SubResource("Branch_new_date")])
 [sub_resource type="Resource" id="Branch_best_friend"]
 script = ExtResource("2_branch")
 flag = &"tuesday_best_friend"
-light_beats = Array[Resource]([ExtResource("6_thur"), ExtResource("7_fri"), ExtResource("9_sat"), ExtResource("10_sun")])
+light_beats = Array[Resource]([ExtResource("6_thur"), SubResource("Branch_friday")])
 dark_beats = Array[Resource]([SubResource("Branch_new_friend")])
 
 [sub_resource type="Resource" id="Branch_first_date"]
 script = ExtResource("2_branch")
 flag = &"tuesday_first_date"
-light_beats = Array[Resource]([ExtResource("6_thur"), ExtResource("7_fri"), ExtResource("9_sat"), ExtResource("10_sun")])
+light_beats = Array[Resource]([ExtResource("6_thur"), SubResource("Branch_friday")])
 dark_beats = Array[Resource]([SubResource("Branch_best_friend")])
 
 [resource]

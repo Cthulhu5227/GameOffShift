@@ -30,5 +30,7 @@ func pick() -> Array[Resource]:
 ## For log messages, e.g. "karma 40 vs threshold 35" or "flag tuesday_first_date = true".
 func describe() -> String:
 	if flag != &"":
+		if GameState.COMBINED_FLAGS.has(flag):
+			return "flag %s = %s" % [flag, GameState.flag_succeeded(flag)]
 		return "flag %s = %s" % [flag, GameState.story_flags.get(flag, "never happened")]
 	return "karma %d vs threshold %d" % [GameState.karma, threshold]

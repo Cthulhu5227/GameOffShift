@@ -8,6 +8,7 @@ scenario_text = "Kevin is thinking about getting married to his girlfriend.
 
 Will Kevin propose?"
 base_chance = 0.3
+story_flag = &"thursday_married"
 required_flags = Dictionary[StringName, bool]({
 &"tuesday_best_friend": true,
 &"tuesday_first_date": true,

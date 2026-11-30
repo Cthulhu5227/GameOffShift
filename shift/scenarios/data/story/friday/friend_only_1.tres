@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ScenarioData" format=3]
+
+[ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_scen"]
+
+[resource]
+script = ExtResource("1_scen")
+scenario_text = "TODO: Friday, just his friend, part 1 of 4."
+base_chance = 0.3
+default_success = "TODO: success text."
+default_fail = "TODO: fail text."
+metadata/_custom_type_script = "uid://b153hi2cfv6ba"
