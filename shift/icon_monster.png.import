@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://da5nll5f147lt"
-path="res://.godot/imported/icon_tower.png-bf5a5e0c71fa59654c3c6d17be467da8.ctex"
+uid="uid://ceq8wk6we0jjb"
+path="res://.godot/imported/icon_monster.png-adb6b35d6398cdb25a9f6854523af52e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://icon_tower.png"
-dest_files=["res://.godot/imported/icon_tower.png-bf5a5e0c71fa59654c3c6d17be467da8.ctex"]
+source_file="res://icon_monster.png"
+dest_files=["res://.godot/imported/icon_monster.png-adb6b35d6398cdb25a9f6854523af52e.ctex"]
 
 [params]
 
