@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="ScenarioData" format=3]
+[gd_resource type="Resource" script_class="ScenarioData" format=3 uid="uid://bv50rvwn6jxto"]
 
 [ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_scen"]
+[ext_resource type="Script" uid="uid://bnkisbi5wffhr" path="res://scenarios/card_outcome.gd" id="1_yc8dm"]
 
 [resource]
 script = ExtResource("1_scen")
@@ -9,10 +10,10 @@ scenario_text = "Kevin sits down in the cafeteria next to another kid and sparks
 Help Kevin make a friend."
 base_chance = 0.3
 story_flag = &"tuesday_best_friend"
-charisma = 1
 insight = 1
-chaos = 1
+charisma = 1
 order = -1
+chaos = 1
 default_success = "By the end of lunch Kevin and his new friend cannot stop laughing. They agree to meet tomorrow at lunch again!"
 default_fail = "The other kid turns looks Kevin up and down and proceeds to ignore him."
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"

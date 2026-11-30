@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="ScenarioData" format=3]
+[gd_resource type="Resource" script_class="ScenarioData" format=3 uid="uid://csuv1d8pt8chp"]
 
 [ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_scen"]
+[ext_resource type="Script" uid="uid://bnkisbi5wffhr" path="res://scenarios/card_outcome.gd" id="1_y54o7"]
 
 [resource]
 script = ExtResource("1_scen")
@@ -8,8 +9,8 @@ scenario_text = "Kevin has been having trouble with some other kids at school. K
 
 Help Kevin deal with the bullies."
 base_chance = 0.3
-charisma = 1
 physical = 1
+charisma = 1
 order = 1
 chaos = -1
 default_success = "Kevin walks up to the biggest of the three bullies and socks them clean in the face. The other bullies run in shock. Kevin never had another issue with a bully at school."

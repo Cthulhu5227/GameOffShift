@@ -1,21 +1,19 @@
-[gd_resource type="Resource" script_class="ScenarioData" format=3]
+[gd_resource type="Resource" script_class="ScenarioData" format=3 uid="uid://bldb7r8gv555f"]
 
 [ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_scen"]
-[ext_resource type="Script" path="res://scenarios/card_outcome.gd" id="2_outcome"]
-[ext_resource type="Script" path="res://cards/card_effect.gd" id="3_effect"]
-[ext_resource type="Script" path="res://cards/effects/force_result_effect.gd" id="4_force"]
-[ext_resource type="Script" path="res://cards/effects/story_detour_effect.gd" id="5_detour"]
+[ext_resource type="Script" uid="uid://bnkisbi5wffhr" path="res://scenarios/card_outcome.gd" id="2_outcome"]
+[ext_resource type="Script" uid="uid://c0vls7d2ivamo" path="res://cards/card_effect.gd" id="3_effect"]
+[ext_resource type="Script" uid="uid://cxlirx12x2312" path="res://cards/effects/force_result_effect.gd" id="4_force"]
+[ext_resource type="Script" uid="uid://cl62ybln6rv24" path="res://cards/effects/story_detour_effect.gd" id="5_detour"]
 [ext_resource type="Resource" path="res://cards/data/the_fool.tres" id="6_fool"]
 [ext_resource type="Resource" path="res://story/data/ending_day.tres" id="7_ending_day"]
 [ext_resource type="PackedScene" path="res://story/endings/bad_ending.tscn" id="8_bad"]
 
 [sub_resource type="Resource" id="Resource_force_fail"]
 script = ExtResource("4_force")
-success = false
 
 [sub_resource type="Resource" id="Resource_detour"]
 script = ExtResource("5_detour")
-trigger = 2
 beats = Array[Resource]([ExtResource("7_ending_day"), ExtResource("8_bad")])
 
 [sub_resource type="Resource" id="Resource_fool_outcome"]

@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="ScenarioData" format=3]
+[gd_resource type="Resource" script_class="ScenarioData" format=3 uid="uid://dqcisokif3aq6"]
 
 [ext_resource type="Script" uid="uid://b153hi2cfv6ba" path="res://scenarios/scenario_data.gd" id="1_scen"]
+[ext_resource type="Script" uid="uid://bnkisbi5wffhr" path="res://scenarios/card_outcome.gd" id="1_tiiw4"]
 
 [resource]
 script = ExtResource("1_scen")
@@ -9,9 +10,9 @@ scenario_text = "Kevin has worked up the courage to ask a girl out. She agreed!
 Help Kevin on hist first date!"
 base_chance = 0.3
 story_flag = &"tuesday_first_date"
-charisma = 2
-insight = 1
 physical = -1
+insight = 1
+charisma = 2
 default_success = "Her and Kevin have a great time talking and laughing. She's agreed to see Kevin again!"
 default_fail = "The date is a disaster... Kevin doesn't talk to her again."
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"
