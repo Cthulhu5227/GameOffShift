@@ -21,19 +21,19 @@ beats = Array[Resource]([ExtResource("7_ending_day"), ExtResource("8_bad")])
 [sub_resource type="Resource" id="Resource_fool_outcome"]
 script = ExtResource("2_outcome")
 card = ExtResource("6_fool")
-fail_text = "Placeholder: Kevin takes the jump he shouldn't have. He doesn't get up. Write The Fool's fatal outcome here."
+fail_text = "Kevin flights off the left of the jump! The last thing he remembers is seeing the ground rapidly approaching."
 effects = Array[ExtResource("3_effect")]([SubResource("Resource_force_fail"), SubResource("Resource_detour")])
 
 [resource]
 script = ExtResource("1_scen")
-scenario_text = "Placeholder: Kevin is in high school now, and he's out mountain biking with friends. The trail ahead has a jump nobody has tried.
+scenario_text = "Kevin and his buddies are out mountain biking. They pull up to a very large jump. One of Kevin's buddies dares him to hit it.
 
 Help Kevin make it down the trail safely."
 base_chance = 0.3
 physical = 2
 order = 1
 chaos = -1
-default_success = "Placeholder: Kevin makes it down the trail in one piece."
-default_fail = "Placeholder: Kevin wipes out, but walks away with a few scrapes."
+default_success = "Kevin flies off the jump and lands it flawlessly. His buddies are all cheering."
+default_fail = "Kevin slightly overshoots the jump and crashes across the ground. Luckily Kevin walks away with only a few scratches."
 card_outcomes = Array[ExtResource("2_outcome")]([SubResource("Resource_fool_outcome")])
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"
