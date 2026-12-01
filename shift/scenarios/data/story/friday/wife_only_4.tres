@@ -13,5 +13,5 @@ required_card = ExtResource("2_card")
 granted_card = ExtResource("2_card")
 forced_result = 2
 default_success = "(never shown: this fate always fails)"
-default_fail = "Kevin without realizing his wife is sitting next to him describes how he is about to marry the woman of his dreams. He describes how perfect she is and how he would do anything for her. A tear slowly falls down his wife's face."
+default_fail = "Kevin without realizing his wife is sitting next to him describes how he is about to marry the woman of his dreams. He describes how perfect she is and how he would do anything for her. A tear slowly falls down his wife's face..."
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"

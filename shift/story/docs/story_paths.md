@@ -25,7 +25,7 @@ flowchart TD
     M4 --> DM1[/"DM cutscene"/]
     DM1 --> TUE
 
-    subgraph TUE_DAY["Tuesday: high-school Kevin (5 fates, hand 4, quota 1)"]
+    subgraph TUE_DAY["Tuesday: high-school Kevin (5 fates, hand 7, quota 1)"]
         TUE["Mountain Biking"]:::done
         TUE -->|"The Fool played<br/>(forced FAIL)"| DEATH{{"Kevin dies<br/>day ends immediately"}}
         TUE -->|"any other card<br/>(normal success/fail)"| T2["Sports Team"]:::done
@@ -220,7 +220,7 @@ Green boxes are written, amber dashed boxes still need writing, and purple boxes
 
 ### How the paths work
 - **Day memos:** every day from Tuesday on uses the same generic memo as Wednesday. Monday keeps its tutorial memo, and the glitched Ending Days have none.
-- **Tuesday:** The Fool on Mountain Biking forces a fail and Kevin dies. Tuesday stops there, then the glitched Ending Day, the Bad Ending and the main menu follow. Any other card on Mountain Biking is a normal fate. Tuesday's hand is 4 cards for 5 fates, so one fate always goes without a card.
+- **Tuesday:** The Fool on Mountain Biking forces a fail and Kevin dies. Tuesday stops there, then the glitched Ending Day, the Bad Ending and the main menu follow. Any other card on Mountain Biking is a normal fate.
 - **Wednesday:** Tuesday's First Date (`tuesday_first_date`) and Best Friend (`tuesday_best_friend`) flags pick Wednesday's two path fates. A fate that never happened counts as failed. Every path then gets Gets into University, Moves Out and Trip Abroad. These are the same three files on every path; the diagram draws them four times only to show each path in full.
 - **Thursday:** follows Wednesday's case, plus whether Get Married worked (`wednesday_married`), giving six paths. Every path gets its two path fates, then Parent Gets Sick and Lottery Ticket. The last fate is Have Children if Kevin is married, and Running Into an Old Friend if not.
 - **Friday:** the last day. Which stream plays depends on three combined flags, worked out from everything before:

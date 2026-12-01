@@ -16,6 +16,6 @@ display_name = "Tuesday"
 intro_text = "Welcome to your first shift as a fate crisis worker!"
 scenarios = Array[ExtResource("2_scen")]([ExtResource("6_bike"), ExtResource("7_sports"), ExtResource("9_bullied"),ExtResource("11_date"), ExtResource("12_friend")])
 max_fates_on_map = 1
-hand_size = 4
+hand_size = 7
 draw_per_fate = 0
 quota = 1
