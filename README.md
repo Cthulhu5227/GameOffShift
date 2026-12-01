@@ -5,7 +5,7 @@
 Our entry for **GitHub Game Off 2026**
 
 **Theme:** `Shift`
-**Play it:** [itch.io page](#) *(coming soon)*
+**Play it:** [cthulhu5227.itch.io/fate-shifter](https://cthulhu5227.itch.io/fate-shifter)
 
 ![Fate Shifter: the city at night with a hand of tarot cards](docs/screenshot.png)
 
