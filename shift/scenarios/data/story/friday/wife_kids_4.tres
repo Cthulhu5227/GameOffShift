@@ -5,11 +5,11 @@
 
 [resource]
 script = ExtResource("1_scen")
-scenario_text = "TODO: Friday, his wife and kids, part 4 of 4. The High Priestess is handed over and must be played."
+scenario_text = "Kevin is surrounded by his wife, kids, and grandkids."
 base_chance = 0.3
 required_card = ExtResource("2_card")
 granted_card = ExtResource("2_card")
 forced_result = 1
-default_success = "TODO: success text."
+default_success = "Kevin peacefully drifts off to sleep thinking how lucky he is with everything he had in this life."
 default_fail = "(never shown: this fate always succeeds)"
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"

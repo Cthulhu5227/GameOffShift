@@ -5,11 +5,11 @@
 
 [resource]
 script = ExtResource("1_scen")
-scenario_text = "TODO: Friday, just his friend, part 4 of 4. Death is handed over and must be played."
+scenario_text = "Kevin knows he is reaching his final moments."
 base_chance = 0.3
 required_card = ExtResource("2_card")
 granted_card = ExtResource("2_card")
 forced_result = 2
-default_success = "(never shown: this fate always fails)"
-default_fail = "TODO: fail text."
+default_success = "Kevin's best friend appears and proceeds to sit at his side. Slowly Kevin drifts off thinking... This life wasn't so bad."
+default_fail = "Kevin's best friend appears and proceeds to sit at his side. Slowly Kevin drifts off thinking... This life wasn't so bad."
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"

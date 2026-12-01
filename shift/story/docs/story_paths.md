@@ -157,9 +157,9 @@ flowchart TD
     end
 
     subgraph FRI_KIDS["Friday: his wife and kids (4 fates, pick 3 cards)"]
-        FK1["Part 1"]:::todo --> FK2["Part 2"]:::todo
-        FK2 --> FK3["Part 3"]:::todo
-        FK3 --> FK4["Part 4<br/>The High Priestess handed over · always SUCCEED"]:::todo
+        FK1["Part 1"]:::done --> FK2["Part 2"]:::done
+        FK2 --> FK3["Part 3"]:::done
+        FK3 --> FK4["Part 4<br/>The High Priestess handed over · always SUCCEED"]:::done
     end
 
     subgraph FRI_BOTH["Friday: his wife and best friend (4 fates, pick 3 cards)"]
@@ -169,9 +169,9 @@ flowchart TD
     end
 
     subgraph FRI_ALL["Friday: friends, wife and kids (4 fates, pick 3 cards)"]
-        FE1["Part 1"]:::todo --> FE2["Part 2"]:::todo
-        FE2 --> FE3["Part 3"]:::todo
-        FE3 --> FE4["Part 4<br/>The World handed over · always SUCCEED"]:::todo
+        FE1["Part 1"]:::done --> FE2["Part 2"]:::done
+        FE2 --> FE3["Part 3"]:::done
+        FE3 --> FE4["Part 4<br/>The World handed over · always SUCCEED"]:::done
     end
 
     subgraph FRI_ALONE["Alone Friday (4 fates, all forced FAIL, pick 3 cards)"]
@@ -206,6 +206,7 @@ Green boxes are written, amber dashed boxes still need writing, and purple boxes
 - **Tuesday:** all five fates, including The Fool death on Mountain Biking and the Ending Day fate (Death only) that follows it.
 - **Wednesday:** every fate except the Alone path's Go On a Date retry (`wednesday/alone_go_on_date.tres`).
 - **Alone Thursday:** all four parts, ending with The Devil.
+- **Friday:** the Everyone stream (The World) and the Wife and Kids stream (The High Priestess), all four parts each.
 - **Thursday:** the fates copied from Wednesday (Get Married, Hang Out With Your Friend, Meet a Friend, Go On a Date, and both Alone path retries) and Have Children.
 
 ### Still to write
@@ -213,14 +214,12 @@ Green boxes are written, amber dashed boxes still need writing, and purple boxes
 - **Thursday:**
   - `both_married_1` and `date_only_married_1`: a new fate for each married path. `both_married_1` currently holds a copy of the kids text.
   - Parent Gets Sick, Lottery Ticket and Running Into an Old Friend.
-  - The Thursday memo (`intro_text` in `thursday.tres`).
-- **Alone Thursday:** its memo (`intro_text` in `thursday_alone.tres`).
 - **Evil end day:** its single fate (`evil_end_day_fate.tres`).
-- **Friday:** all five ending streams (`scenarios/data/story/friday/`, 4 fates each, plus a memo in each `story/data/friday_*.tres`).
-- **Alone Friday:** all four parts, its memo, and the Bad end day fate (`bad_end_day_fate.tres`).
-- **Memos:** Tuesday and Wednesday still use the placeholder "Welcome to your first shift..." text.
+- **Friday:** three of the five ending streams (just his friend, just his wife, wife and best friend), in `scenarios/data/story/friday/`.
+- **Alone Friday:** all four parts and the Bad end day fate (`bad_end_day_fate.tres`).
 
 ### How the paths work
+- **Day memos:** every day from Tuesday on uses the same generic memo as Wednesday. Monday keeps its tutorial memo, and the glitched Ending Days have none.
 - **Tuesday:** The Fool on Mountain Biking forces a fail and Kevin dies. Tuesday stops there, then the glitched Ending Day, the Bad Ending and the main menu follow. Any other card on Mountain Biking is a normal fate. Tuesday's hand is 4 cards for 5 fates, so one fate always goes without a card.
 - **Wednesday:** Tuesday's First Date (`tuesday_first_date`) and Best Friend (`tuesday_best_friend`) flags pick Wednesday's two path fates. A fate that never happened counts as failed. Every path then gets Gets into University, Moves Out and Trip Abroad. These are the same three files on every path; the diagram draws them four times only to show each path in full.
 - **Thursday:** follows Wednesday's case, plus whether Get Married worked (`wednesday_married`), giving six paths. Every path gets its two path fates, then Parent Gets Sick and Lottery Ticket. The last fate is Have Children if Kevin is married, and Running Into an Old Friend if not.

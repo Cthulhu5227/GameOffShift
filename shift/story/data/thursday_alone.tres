@@ -10,7 +10,7 @@
 [resource]
 script = ExtResource("1_shift")
 display_name = "Thursday"
-intro_text = "TODO: Alone Thursday memo."
+intro_text = "Welcome to your first shift as a fate crisis worker!"
 scenarios = Array[ExtResource("2_scen")]([ExtResource("3_a1"), ExtResource("4_a2"), ExtResource("5_a3"), ExtResource("6_a4")])
 max_fates_on_map = 1
 hand_size = 3

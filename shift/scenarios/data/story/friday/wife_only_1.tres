@@ -4,8 +4,8 @@
 
 [resource]
 script = ExtResource("1_scen")
-scenario_text = "TODO: Friday, just his wife, part 1 of 4."
+scenario_text = "Kevin and his wife sit down to have dinner. As they are talking Kevin is telling a story... but is having trouble remembering his old friends name."
 base_chance = 0.3
-default_success = "TODO: success text."
-default_fail = "TODO: fail text."
+default_success = "Kevin's wife reminds him of the name with slight concern on her face."
+default_fail = "Kevin's wife reminds him of the name with slight concern on her face."
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"
