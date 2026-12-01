@@ -36,12 +36,18 @@ func run_story(story: StoryData) -> void:
 func play_beat(beat: Resource, where: String) -> bool:
 	if beat is ShiftData:
 		await play_day_intro(beat)
+		var finale := _split_finale(beat)
+		var day: ShiftData = finale.get("day", beat)
 		var chosen: Array[CardData] = []
-		if beat.let_player_choose:
-			chosen = await choose_cards(beat)
-		GameState.track_karma = beat.affects_story
-		var result: Dictionary = await shift_manager.run_shift(beat, chosen)
+		if day.let_player_choose:
+			chosen = await choose_cards(day)
+		GameState.track_karma = day.affects_story
+		var result: Dictionary = await shift_manager.run_shift(day, chosen)
 		print("%s over: %d successes, quota met: %s, karma: %d" % [beat.display_name, result.successes, result.quota_met, GameState.karma])
+		if finale.has("last") and GameState.story_detour.is_empty():
+			# Back to the card picker with only the final card, then the last fate.
+			var last: ShiftData = finale.last
+			await shift_manager.run_shift(last, await choose_cards(last))
 		if not GameState.story_detour.is_empty():
 			# A card effect (StoryDetourEffect) cut the day short and picked what comes next.
 			var detour: Array[Resource] = GameState.story_detour
@@ -61,6 +67,36 @@ func play_beat(beat: Resource, where: String) -> bool:
 	else:
 		push_warning("Story %s is not a ShiftData, cutscene scene or StoryBranch: %s" % [where, beat])
 	return false
+
+## For a day with final_card_pick: splits it into {"day": every fate but the last,
+## "last": just the last fate, with a picker offering only its card}.
+## Returns {} when the day isn't split (switch off, no final card, or fewer than 2 fates).
+func _split_finale(shift: ShiftData) -> Dictionary:
+	if not shift.final_card_pick:
+		return {}
+	var fates := shift.get_available_scenarios()
+	if fates.size() < 2:
+		return {}
+	var last_fate: ScenarioData = fates.pop_back()
+	var card: CardData = last_fate.granted_card if last_fate.granted_card else last_fate.required_card
+	if card == null:
+		push_warning("%s has final_card_pick on, but its last fate has no Granted or Required Card." % shift.display_name)
+		return {}
+
+	var day: ShiftData = shift.duplicate()
+	day.scenarios = fates
+
+	var last: ShiftData = shift.duplicate()
+	var only_fate: Array[ScenarioData] = [last_fate]
+	var only_card: Array[CardData] = [card]
+	last.scenarios = only_fate
+	last.max_fates_on_map = 1
+	last.hand_size = 1
+	last.cards = only_card
+	last.required_picks = only_card
+	last.picker_hint = shift.final_pick_hint
+	last.quota = 0
+	return {"day": day, "last": last}
 
 func run_endless() -> void:
 	while true:

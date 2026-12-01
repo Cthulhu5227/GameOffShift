@@ -5,5 +5,5 @@
 [node name="GoodEnding" instance=ExtResource("1_ending")]
 id = &"good_ending"
 title = "Good Ending"
-text = "Placeholder: a kind week. Write the good ending here."
+text = "Kevin is content with what he has accomplished. He has people who cared for him and has accomplished enough. Kevin leaves feeling whole."
 title_color = Color(0.6, 0.9, 0.65, 1)

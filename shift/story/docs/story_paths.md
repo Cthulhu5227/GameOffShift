@@ -227,7 +227,7 @@ Green boxes are written, amber dashed boxes still need writing, and purple boxes
   - `has_wife`: Get Married worked on Wednesday (`wednesday_married`) or Thursday (`thursday_married`).
   - `has_friend`: Tuesday's Best Friend worked, or any Meet a Friend fate on Wednesday or Thursday did, including the Alone retries. Running Into an Old Friend doesn't count.
   - `has_kids`: Have Children worked (`thursday_children`).
-  - Each stream has 4 fates and a 3-card pick. Parts 1 to 3 roll normally. Part 4 hands over the stream's card, which is the only card that can be played, and its result is fixed. The story then goes straight to the ending.
+  - Each stream has 4 fates and a 3-card pick. Parts 1 to 3 roll normally. Once they're done, the card picker opens again offering only the stream's card (**Final Card Pick** on the day), then Part 4 appears on the map. That card is the only one that can be played, and its result is fixed. The story then goes straight to the ending.
 
   | Kevin has | Final card | Part 4 | Ending |
   |---|---|---|---|
