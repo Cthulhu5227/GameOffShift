@@ -1,6 +1,6 @@
 # Fate Shifter (WIP)
 
-> *Divine the divine's plan, all while keeping Jeff from accounting off your back!*
+> *Divine the divine's plan, all while keeping Jett from accounting off your back!*
 
 Our entry for **GitHub Game Off 2026**
 
@@ -15,10 +15,13 @@ Our entry for **GitHub Game Off 2026**
 
  A city sits in front of you, dotted with *fates*: small moments in one person's life, like popping a balloon, passing a math test or going on a first date. Each fate has a chance of going well, and you nudge that chance with tarot cards.
 
-## Running from Source
+## Download (Windows)
 
-bruhhhhhhhhh
+1. Go to [cthulhu5227.itch.io/fate-shifter](https://cthulhu5227.itch.io/fate-shifter) and download the Windows `.zip`.
+2. Right-click the zip and choose **Extract All**.
+3. Double-click `FateShifter.exe` to play. No install needed.
 
+> **"Windows protected your PC"?** The game isn't code-signed, so SmartScreen may warn you. Click **More info**, then **Run anyway**.
 
 ## Team
 
