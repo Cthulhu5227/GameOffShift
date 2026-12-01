@@ -19,9 +19,8 @@ Our entry for **GitHub Game Off 2026**
 
 1. Go to [cthulhu5227.itch.io/fate-shifter](https://cthulhu5227.itch.io/fate-shifter) and download the Windows `.zip`.
 2. Right-click the zip and choose **Extract All**.
-3. Double-click `FateShifter.exe` to play. No install needed.
+3. Double-click `FateShifter.exe` to play.
 
-> **"Windows protected your PC"?** The game isn't code-signed, so SmartScreen may warn you. Click **More info**, then **Run anyway**.
 
 ## Team
 
