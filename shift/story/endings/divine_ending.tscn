@@ -5,5 +5,5 @@
 [node name="DivineEnding" instance=ExtResource("1_ending")]
 id = &"divine_ending"
 title = "Divine Ending"
-text = "Placeholder: the best possible outcome. Write the divine ending here."
+text = "Kevin lived an extremely nice life. HE achieved everything he wanted to. Kevin is more than happy leaving what he has created behind."
 title_color = Color(1, 0.95, 0.7, 1)

@@ -56,6 +56,14 @@ extends Resource
 ## Note shown on the card picker, e.g. Jett explaining the choice. BBCode allowed.
 @export_multiline var picker_hint: String = ""
 
+## Story finale: the last fate is held back. Once the others are done, the card picker
+## opens again offering only that fate's Granted Card (or Required Card), then the
+## last fate appears on the map.
+@export var final_card_pick: bool = false
+
+## Note shown on that final card picker. BBCode allowed.
+@export_multiline var final_pick_hint: String = ""
+
 ## Extra cards drawn each time a fate is resolved (0 = no refills).
 @export_range(0, 5) var draw_per_fate: int = 0
 

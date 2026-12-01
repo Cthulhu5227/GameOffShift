@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_scen")
-scenario_text = "TODO: Go On a Date (date no, friend no). Second chance: if this AND Meet a Friend both fail, the Evil route starts."
+scenario_text = "Kevin meets a girl in a coffee shop. They hit it off and decide to go on a date tomorrow."
 base_chance = 0.3
 story_flag = &"wednesday_new_date"
 required_flags = Dictionary[StringName, bool]({
@@ -14,6 +14,6 @@ required_flags = Dictionary[StringName, bool]({
 charisma = 2
 insight = 1
 physical = -1
-default_success = "TODO: success text."
-default_fail = "TODO: fail text."
+default_success = "This girl and Kevin really hit it off. They decide to continue dating!"
+default_fail = "The date is unbarably awkward. Kevin goes home that night thinking maybe I can find someone else."
 metadata/_custom_type_script = "uid://b153hi2cfv6ba"

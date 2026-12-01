@@ -36,7 +36,7 @@ func spawn_fate(scenario: ScenarioData, chance_bonus := 0.0) -> void:
 
 func _open_scenario(marker: Area3D, scenario: ScenarioData, chance_bonus: float) -> void:
 	marker.queue_free()
-	if scenario.granted_card:
+	if scenario.granted_card and not _hand_has(scenario.granted_card):
 		card_bag.hold(scenario.granted_card)
 		hand.add_card(scenario.granted_card)
 	var popup = ScenarioUI.instantiate()
@@ -47,6 +47,10 @@ func _open_scenario(marker: Area3D, scenario: ScenarioData, chance_bonus: float)
 	popup.rolled.connect(func(s): outcome.success = s)
 	popup.closed.connect(func(): fate_finished.emit(outcome.success))
 	scenario_layer.add_child(popup)
+
+## True if that card is already in the hand (e.g. picked in the final card picker).
+func _hand_has(card: CardData) -> bool:
+	return hand.get_cards().any(func(view): return view.data.id == card.id)
 
 ## Removes every fate marker still waiting on the map.
 func clear_fates() -> void:

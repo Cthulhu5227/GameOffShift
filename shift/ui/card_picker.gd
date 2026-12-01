@@ -53,7 +53,7 @@ func _ready() -> void:
 
 	var title := Label.new()
 	title.theme_type_variation = &"HeaderLabel"
-	title.text = "Choose %d cards to take with you" % _pick_count
+	title.text = "Choose %d card%s to take with you" % [_pick_count, "" if _pick_count == 1 else "s"]
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
 

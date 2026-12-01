@@ -5,5 +5,5 @@
 [node name="BadEnding" instance=ExtResource("1_ending")]
 id = &"bad_ending"
 title = "Bad Ending"
-text = "Placeholder: things went wrong. Write the bad ending here."
+text = "Kevin made the best of what he had. It didn't quite turn out the way he wanted... But there is always the next life."
 title_color = Color(0.85, 0.55, 0.45, 1)
